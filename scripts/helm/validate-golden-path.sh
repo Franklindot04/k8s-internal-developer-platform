@@ -49,6 +49,26 @@ verify_tools() {
   info "Helm $HELM_VERSION and kubeconform $KUBECONFORM_VERSION are available."
 }
 
+# helm lint reports template fail calls as INFO and still exits 0, so values
+# rejected by a template fail call are checked by rendering instead.
+expect_render_failure() {
+  fixture="$1"
+  expected="$2"
+  log_file="$3"
+
+  if helm template "$RELEASE_NAME" "$CHART_DIR" \
+    --namespace "$NAMESPACE" \
+    --values "$CHART_DIR/tests/values/$fixture" >"$log_file" 2>&1; then
+    cat "$log_file" >&2
+    fail "Invalid values fixture $fixture unexpectedly rendered."
+  fi
+
+  if ! grep -Fq "$expected" "$log_file"; then
+    cat "$log_file" >&2
+    fail "Invalid values fixture $fixture failed to render, but the log does not contain the expected message: $expected"
+  fi
+}
+
 lint_chart() {
   verify_tools
   helm lint --strict "$CHART_DIR" -f "$CHART_DIR/tests/values/runtime-kind.yaml"
@@ -59,20 +79,18 @@ lint_chart() {
     fail "Invalid values fixture unexpectedly passed Helm schema validation."
   fi
 
-  if helm lint --strict "$CHART_DIR" -f "$CHART_DIR/tests/values/invalid-autoscaling.yaml" >/tmp/golden-path-invalid-autoscaling-lint.log 2>&1; then
-    cat /tmp/golden-path-invalid-autoscaling-lint.log >&2
-    fail "Invalid autoscaling fixture unexpectedly passed Helm validation."
-  fi
-
   if helm lint --strict "$CHART_DIR" -f "$CHART_DIR/tests/values/invalid-privileged.yaml" >/tmp/golden-path-invalid-privileged-lint.log 2>&1; then
     cat /tmp/golden-path-invalid-privileged-lint.log >&2
     fail "Invalid privileged fixture unexpectedly passed Helm schema validation."
   fi
 
-  if helm lint --strict "$CHART_DIR" -f "$CHART_DIR/tests/values/invalid-ingress-networkpolicy.yaml" >/tmp/golden-path-invalid-ingress-networkpolicy-lint.log 2>&1; then
-    cat /tmp/golden-path-invalid-ingress-networkpolicy-lint.log >&2
-    fail "Invalid ingress and NetworkPolicy fixture unexpectedly passed Helm validation."
-  fi
+  expect_render_failure invalid-autoscaling.yaml \
+    "must be greater than or equal to autoscaling.minReplicas" \
+    /tmp/golden-path-invalid-autoscaling-render.log
+
+  expect_render_failure invalid-ingress-networkpolicy.yaml \
+    "networkPolicy.ingress.fromNamespaces must list the ingress controller namespace" \
+    /tmp/golden-path-invalid-ingress-networkpolicy-render.log
 
   info "Helm lint and invalid fixture rejection passed."
 }
