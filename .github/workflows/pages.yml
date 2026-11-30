@@ -29,6 +29,9 @@ jobs:
       - name: Install locked site dependencies
         run: python -m pip install --require-hashes -r tools/site/requirements.lock
 
+      - name: Render English README page
+        run: ruby scripts/site/render-english-readme.rb
+
       - name: Build site in strict mode
         run: zensical build --strict --clean
 

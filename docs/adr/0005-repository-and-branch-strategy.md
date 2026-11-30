@@ -29,3 +29,7 @@ Each implementation stage should have a clear branch, small review boundary, val
 ## Follow-Up Implications
 
 Future stages should use names such as `feature/local-cluster-bootstrap`, `feature/gitops-bootstrap`, `feature/golden-path-chart`, and `feature/service-generator`.
+
+## Follow-up Note
+
+The `feature/` branch names in the follow-up implications above were superseded by the domain-based branch naming in [CONTRIBUTING.md](https://github.com/Franklindot04/k8s-internal-developer-platform/blob/main/CONTRIBUTING.md), which is the current guidance. The decision recorded in this ADR is unchanged.
