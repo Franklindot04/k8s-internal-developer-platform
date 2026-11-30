@@ -30,8 +30,8 @@ resources:
     memory: 256Mi
 existingSecret:
   envFrom:
-  - name: database-credentials
   - name: runtime-settings
+  - name: database-credentials
 autoscaling:
   enabled: false
 pdb:

@@ -11,6 +11,8 @@ from jsonschema import Draft202012Validator, exceptions
 
 SCHEMA_PATH = Path(__file__).resolve().parents[4] / "platform" / "self-service" / "service.schema.json"
 RESERVED_CONFIG_PREFIXES = ("PLATFORM_",)
+# Platform-owned Argo CD Applications in the argocd namespace; generated Applications must not reuse these names.
+RESERVED_APPLICATION_NAMES = ("golden-path-demo", "platform-bootstrap")
 REGISTRY_COMPONENT = re.compile(r"^[a-z0-9]+([._-][a-z0-9]+)*(:[0-9]+)?$")
 REPOSITORY_COMPONENT = re.compile(r"^[a-z0-9]+([._-][a-z0-9]+)*$")
 
@@ -104,6 +106,12 @@ def schema_errors(document: Any, schema: dict[str, Any]) -> list[str]:
 
 def semantic_errors(document: dict[str, Any]) -> list[str]:
     errors: list[str] = []
+    metadata = document.get("metadata")
+    if isinstance(metadata, dict) and metadata.get("name") in RESERVED_APPLICATION_NAMES:
+        errors.append(
+            f"metadata.name {metadata['name']!r} is reserved for a platform-owned Argo CD Application; choose another service name"
+        )
+
     spec = document.get("spec")
     if not isinstance(spec, dict):
         return errors

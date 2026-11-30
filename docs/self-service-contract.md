@@ -74,6 +74,8 @@ Optional field:
 
 - `metadata.description`: short service description.
 
+Names of platform-owned Argo CD Applications in the `argocd` namespace are reserved: `platform-bootstrap` and `golden-path-demo`. Validation rejects a `metadata.name` that matches either, because the generated Application uses `metadata.name` and would collide with the platform-owned Application. A unit test keeps the reserved list equal to the `metadata.name` values in `infra/gitops/argocd/application.yaml` and `infra/gitops/golden-path/application.yaml`.
+
 The contract does not require personal email addresses, cost centers, service-catalog IDs, or speculative enterprise metadata.
 
 ## Image
@@ -169,6 +171,8 @@ spec:
 ```
 
 v1alpha1 exposes only references to existing Kubernetes Secrets through the narrow `envFrom` model supported by the Stage 4 chart. Raw secret values are forbidden. The contract must never contain credential values, generated Secret objects, secret-bearing `.env` files, or Secret templates.
+
+The declared `envFrom` order is preserved exactly in the generated values and the rendered container. Kubernetes gives later `envFrom` sources precedence when two Secrets define the same key, so the order is part of the service intent. Duplicate Secret references are rejected. Configuration keys are still emitted in sorted order because ConfigMap data order carries no precedence.
 
 ## Deliberately Unsupported In V1Alpha1
 

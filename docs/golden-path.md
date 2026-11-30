@@ -35,7 +35,22 @@ The runtime demonstration profile is `platform/helm-charts/golden-path/tests/val
 
 The feature-complete profile is `platform/helm-charts/golden-path/tests/values/feature-complete.yaml`. It renders optional HPA, NetworkPolicy, Ingress, and existing Secret references without creating any Secret.
 
-The invalid profile is `platform/helm-charts/golden-path/tests/values/invalid-image.yaml`. It exists to prove schema rejection of floating `latest` tags.
+The feature-complete profile sets `networkPolicy.ingress.fromNamespaces` to `ingress-nginx` so the rendered NetworkPolicy admits ingress controller traffic.
+
+The invalid profiles prove that unsafe values are rejected:
+
+- `invalid-image.yaml` uses a floating `latest` tag and fails schema validation.
+- `invalid-autoscaling.yaml` sets `autoscaling.maxReplicas` lower than `autoscaling.minReplicas` and fails rendering.
+- `invalid-privileged.yaml` sets `securityContext.privileged: true` and fails schema validation.
+- `invalid-ingress-networkpolicy.yaml` enables Ingress and NetworkPolicy without `networkPolicy.ingress.fromNamespaces` and fails rendering.
+
+## Workload Safety Rules
+
+- Replicas and autoscaling: the Deployment sets `spec.replicas` from `replicaCount` only when `autoscaling.enabled` is false. When autoscaling is enabled, the HorizontalPodAutoscaler owns the replica count, so Argo CD self-heal does not reset replicas the autoscaler has changed.
+- Replica bounds: when autoscaling is enabled, rendering fails if `autoscaling.maxReplicas` is lower than `autoscaling.minReplicas`.
+- Privileged containers: the values schema requires `securityContext.privileged` to be false when set, so `privileged: true` is rejected.
+- NetworkPolicy ingress sources: `networkPolicy.ingress.sameNamespace` keeps the rule that admits pods in the release namespace. `networkPolicy.ingress.fromNamespaces` (default `[]`) lists namespace names; when it is not empty, the NetworkPolicy adds one ingress rule that allows TCP on the container port from pods in those namespaces, selected by the `kubernetes.io/metadata.name` label.
+- Ingress with NetworkPolicy: when `ingress.enabled` and `networkPolicy.enabled` are both true, `networkPolicy.ingress.fromNamespaces` must list the ingress controller namespace. Rendering fails when it is empty, because the NetworkPolicy would otherwise block the ingress controller.
 
 ## Static Validation
 
@@ -54,7 +69,7 @@ make helm-render
 make helm-validate
 ```
 
-`make helm-validate` performs strict Helm linting, rejects the invalid values fixture, renders the runtime and feature-complete profiles, validates rendered Kubernetes resources through kubeconform, and checks chart structure with repository assertions.
+`make helm-validate` performs strict Helm linting, rejects the invalid values fixtures, renders the runtime and feature-complete profiles, validates rendered Kubernetes resources through kubeconform, and checks chart structure with repository assertions.
 
 ## GitOps Runtime Validation
 

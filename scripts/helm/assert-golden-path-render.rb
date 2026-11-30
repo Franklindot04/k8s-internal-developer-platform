@@ -70,6 +70,9 @@ assert(runtime.none? { |doc| doc['kind'] == 'HorizontalPodAutoscaler' }, 'runtim
 assert(runtime.none? { |doc| doc['kind'] == 'Ingress' }, 'runtime profile rendered Ingress unexpectedly')
 assert(runtime.none? { |doc| doc['kind'] == 'NetworkPolicy' }, 'runtime profile rendered NetworkPolicy unexpectedly')
 
+assert(deployment['spec'].key?('replicas'), 'runtime Deployment does not set replicas')
+assert(deployment.dig('spec', 'replicas') == 2, 'runtime Deployment replicas is not 2')
+
 assert(deployment.dig('spec', 'template', 'metadata', 'annotations', 'checksum/config').to_s.match?(/[a-f0-9]{64}/), 'ConfigMap checksum annotation is missing')
 
 feature_kinds = feature.map { |doc| doc['kind'] }
@@ -77,5 +80,20 @@ assert(feature_kinds.include?('HorizontalPodAutoscaler'), 'feature profile did n
 assert(feature_kinds.include?('Ingress'), 'feature profile did not render Ingress')
 assert(feature_kinds.include?('NetworkPolicy'), 'feature profile did not render NetworkPolicy')
 assert(feature.none? { |doc| doc['kind'] == 'Secret' }, 'feature profile rendered a Secret resource')
+
+feature_deployment = find_doc(feature, 'Deployment', name)
+assert(feature_deployment, 'feature Deployment is missing')
+assert(!feature_deployment['spec'].key?('replicas'), 'feature Deployment sets replicas while autoscaling is enabled')
+
+network_policy = find_doc(feature, 'NetworkPolicy', name)
+assert(network_policy, 'feature NetworkPolicy is missing')
+ingress_rules = Array(network_policy.dig('spec', 'ingress'))
+same_namespace_rule = ingress_rules.find { |rule| rule['from'] == [{ 'podSelector' => {} }] }
+assert(same_namespace_rule, 'feature NetworkPolicy is missing the same-namespace ingress rule')
+controller_rule = ingress_rules.find do |rule|
+  rule['from'] == [{ 'namespaceSelector' => { 'matchLabels' => { 'kubernetes.io/metadata.name' => 'ingress-nginx' } } }]
+end
+assert(controller_rule, 'feature NetworkPolicy does not allow the ingress-nginx namespace')
+assert(controller_rule['ports'] == [{ 'protocol' => 'TCP', 'port' => 8080 }], 'ingress-nginx NetworkPolicy rule does not allow TCP on the container port')
 
 puts '[ok] golden-path rendered contract assertions passed'

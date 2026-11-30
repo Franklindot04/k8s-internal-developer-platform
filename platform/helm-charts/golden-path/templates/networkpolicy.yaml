@@ -1,3 +1,6 @@
+{{- if and .Values.ingress.enabled .Values.networkPolicy.enabled (not .Values.networkPolicy.ingress.fromNamespaces) }}
+{{- fail "networkPolicy.ingress.fromNamespaces must list the ingress controller namespace when ingress.enabled and networkPolicy.enabled are both true; otherwise the NetworkPolicy blocks ingress controller traffic" }}
+{{- end }}
 {{- if .Values.networkPolicy.enabled }}
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -12,13 +15,26 @@ spec:
   policyTypes:
     - Ingress
     - Egress
-  {{- if .Values.networkPolicy.ingress.sameNamespace }}
+  {{- if or .Values.networkPolicy.ingress.sameNamespace .Values.networkPolicy.ingress.fromNamespaces }}
   ingress:
+    {{- if .Values.networkPolicy.ingress.sameNamespace }}
     - from:
         - podSelector: {}
       ports:
         - protocol: TCP
           port: {{ .Values.containerPort.port }}
+    {{- end }}
+    {{- with .Values.networkPolicy.ingress.fromNamespaces }}
+    - from:
+        {{- range . }}
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ . | quote }}
+        {{- end }}
+      ports:
+        - protocol: TCP
+          port: {{ $.Values.containerPort.port }}
+    {{- end }}
   {{- else }}
   ingress: []
   {{- end }}

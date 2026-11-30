@@ -7,15 +7,26 @@ import unittest
 from pathlib import Path
 import os
 
+import yaml
 from jsonschema import Draft202012Validator
 
-from platformctl.validation import ValidationError, image_repository_errors, load_schema, validate_service_file
+from platformctl.validation import (
+    RESERVED_APPLICATION_NAMES,
+    ValidationError,
+    image_repository_errors,
+    load_schema,
+    validate_service_file,
+)
 
 
 ROOT = Path(__file__).resolve().parents[3]
 VALID_FIXTURES = ROOT / "tools" / "platformctl" / "tests" / "fixtures" / "valid"
 INVALID_FIXTURES = ROOT / "tools" / "platformctl" / "tests" / "fixtures" / "invalid"
 PYTHONPATH = str(ROOT / "tools" / "platformctl" / "src")
+PLATFORM_APPLICATIONS = (
+    ROOT / "infra" / "gitops" / "argocd" / "application.yaml",
+    ROOT / "infra" / "gitops" / "golden-path" / "application.yaml",
+)
 
 
 class PlatformServiceValidationTests(unittest.TestCase):
@@ -104,6 +115,7 @@ spec:
             "overlong-service-name.yaml": "is too long",
             "privileged-port.yaml": "less than the minimum",
             "raw-secret-value.yaml": "Additional properties are not allowed",
+            "reserved-application-name.yaml": "reserved for a platform-owned Argo CD Application",
             "reserved-config-prefix.yaml": "reserved PLATFORM_ prefix",
             "scaled-availability.yaml": "is not one of",
             "tag-only-image.yaml": "digest",
@@ -117,6 +129,16 @@ spec:
                 with self.assertRaises(ValidationError) as raised:
                     validate_service_file(INVALID_FIXTURES / fixture_name)
                 self.assertIn(message, "\n".join(raised.exception.messages))
+
+    def test_reserved_application_names_match_platform_applications(self) -> None:
+        platform_names = set()
+        for path in PLATFORM_APPLICATIONS:
+            document = yaml.safe_load(path.read_text(encoding="utf-8"))
+            self.assertEqual(document["kind"], "Application")
+            self.assertEqual(document["metadata"]["namespace"], "argocd")
+            platform_names.add(document["metadata"]["name"])
+        self.assertEqual(len(RESERVED_APPLICATION_NAMES), len(set(RESERVED_APPLICATION_NAMES)))
+        self.assertEqual(set(RESERVED_APPLICATION_NAMES), platform_names)
 
     def test_runtime_port_boundaries(self) -> None:
         base = """

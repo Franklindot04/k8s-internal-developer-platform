@@ -119,14 +119,27 @@ class PlatformServiceValuesTests(unittest.TestCase):
         second = render_values_yaml(compile_values(normalize_service(reordered), load_profile_policy()))
         self.assertEqual(first, second)
 
-    def test_secret_reference_order_is_semantically_deterministic(self) -> None:
+    def test_secret_reference_order_is_preserved_as_declared(self) -> None:
         base_file = VALUE_FIXTURES / "standard-secrets" / "services" / "secret-api" / "service.yaml"
         document = load_service_yaml(base_file)
         reordered = copy.deepcopy(document)
         reordered["spec"]["secrets"]["envFrom"] = ["database-credentials", "runtime-settings"]
-        first = render_values_yaml(compile_values(normalize_service(document), load_profile_policy()))
-        second = render_values_yaml(compile_values(normalize_service(reordered), load_profile_policy()))
-        self.assertEqual(first, second)
+        declared = render_values_yaml(compile_values(normalize_service(document), load_profile_policy()))
+        swapped = render_values_yaml(compile_values(normalize_service(reordered), load_profile_policy()))
+        self.assertNotEqual(declared, swapped)
+        self.assertEqual(
+            [entry["name"] for entry in yaml.safe_load(declared)["existingSecret"]["envFrom"]],
+            ["runtime-settings", "database-credentials"],
+        )
+        self.assertEqual(
+            [entry["name"] for entry in yaml.safe_load(swapped)["existingSecret"]["envFrom"]],
+            ["database-credentials", "runtime-settings"],
+        )
+        repeated = [
+            render_values_yaml(compile_values(normalize_service(document), load_profile_policy())).encode("utf-8")
+            for _ in range(5)
+        ]
+        self.assertEqual(set(repeated), {declared.encode("utf-8")})
 
     def test_render_hash_is_stable_across_repeated_compilation(self) -> None:
         service_file = VALUE_FIXTURES / "large-profile" / "services" / "large-api" / "service.yaml"
@@ -224,4 +237,4 @@ class PlatformServiceValuesTests(unittest.TestCase):
     def test_generated_values_are_plain_yaml(self) -> None:
         expected = VALUE_FIXTURES / "standard-secrets" / "expected-values.yaml"
         loaded = yaml.safe_load(expected.read_text(encoding="utf-8"))
-        self.assertEqual(loaded["existingSecret"]["envFrom"][0]["name"], "database-credentials")
+        self.assertEqual(loaded["existingSecret"]["envFrom"][0]["name"], "runtime-settings")

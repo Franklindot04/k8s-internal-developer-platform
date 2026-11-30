@@ -111,6 +111,7 @@
       "additionalProperties": true,
       "properties": {
         "allowPrivilegeEscalation": { "const": false },
+        "privileged": { "const": false },
         "readOnlyRootFilesystem": { "const": true },
         "runAsNonRoot": { "const": true },
         "runAsUser": { "type": "integer", "minimum": 1 },
@@ -260,7 +261,14 @@
           "type": "object",
           "additionalProperties": false,
           "required": ["sameNamespace"],
-          "properties": { "sameNamespace": { "type": "boolean" } }
+          "properties": {
+            "sameNamespace": { "type": "boolean" },
+            "fromNamespaces": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": { "$ref": "#/definitions/kubernetesName" }
+            }
+          }
         },
         "egress": {
           "type": "object",
