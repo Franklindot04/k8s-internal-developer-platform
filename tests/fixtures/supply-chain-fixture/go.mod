@@ -1,3 +1,3 @@
 module fixture/supply-chain-fixture
 
-go 1.26.6
+go 1.26.11

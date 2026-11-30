@@ -124,7 +124,7 @@ if [ -d "services/supply-chain-fixture" ]; then
   missing=1
 fi
 
-if ! grep -Eq '^ARG TARGETPLATFORM=linux/amd64$' "$dockerfile" || ! grep -Eq '^FROM golang:1\.26\.6-bookworm@sha256:[0-9a-f]{64} AS test$' "$dockerfile"; then
+if ! grep -Eq '^ARG TARGETPLATFORM=linux/amd64$' "$dockerfile" || ! grep -Eq '^FROM golang:1\.26\.[0-9]+-bookworm@sha256:[0-9a-f]{64} AS test$' "$dockerfile"; then
   printf '[error] supply-chain fixture builder image must be immutable-digest pinned\n' >&2
   missing=1
 fi
