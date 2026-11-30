@@ -269,10 +269,7 @@ all() {
   smoke_loaded_image
   generate_sbom
   scan_vulnerabilities
-  set +e
-  evaluate_policy_for_retention
-  policy_status=$?
-  set -e
+  evaluate_policy_for_retention || policy_status=$?
   generate_manifest
   verify_evidence
   if [ "$policy_status" -ne 0 ]; then
