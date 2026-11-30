@@ -2,7 +2,7 @@
   Navigation items for the documentation site. Based on the theme's
   partials/nav-item.html. Changes from the theme version:
   - top-level groups carry a data-nav-group colour key for the sidebar marks;
-  - top-level groups start expanded, except Languages, which starts collapsed.
+  - top-level groups start expanded, except Project README, which starts collapsed.
 -#}
 {% macro render_status(nav_item, type) %}
   {% set class = "md-status md-status--" ~ type %}
@@ -101,13 +101,13 @@
       "Runbooks": "green",
       "Engineering": "purple",
       "Recovery": "amber",
-      "Languages": "grey"
+      "Project README": "grey"
     } %}
     {% set group = "" %}
     {% if level == 1 and nav_item.title in group_colours %}
       {% set group = group_colours[nav_item.title] %}
     {% endif %}
-    {% set expanded = nav_item.active or (level == 1 and nav_item.title != "Languages") %}
+    {% set expanded = nav_item.active or (level == 1 and nav_item.title != "Project README") %}
     <li class="{{ class }} md-nav__item--nested"{% if group %} data-nav-group="{{ group }}"{% endif %}>
       {% if not is_pruned %}
         {% set checked = "checked" if expanded %}

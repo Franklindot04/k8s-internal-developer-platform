@@ -55,7 +55,7 @@ nav = [
     { "Historical Recovery Record" = "recovery/historical-recovery.md" },
     { "Helm Design Recovery" = "recovery/helm-design-recovery.md" },
   ] },
-  { "Languages" = [
+  { "Project README" = [
     { "English" = "README.en.md" },
     { "Español" = "README.es.md" },
     { "Deutsch" = "README.de.md" },
