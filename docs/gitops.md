@@ -103,6 +103,8 @@ make gitops-delete
 
 `make gitops-delete` removes the Stage 3 Application, AppProject, `platform-system` namespace, and `argocd` namespace. It does not delete the Kind cluster, unrelated namespaces, Docker resources, other Git repositories, or historical branches. After removal it verifies that the underlying `idp-local` cluster remains reachable and healthy.
 
+Deleting the `argocd` namespace removes only namespaced Argo CD resources. Cluster-scoped resources installed by the upstream Argo CD manifest, such as the `argoproj.io` CustomResourceDefinitions, ClusterRoles, and ClusterRoleBindings, remain in the cluster after `make gitops-delete`. A later `make gitops-install` reapplies the verified manifest and updates them in place. For a full reset of all cluster state, use `make cluster-delete`, which deletes the `idp-local` Kind cluster.
+
 ## Reconciliation Proof
 
 The reconciliation test modifies the managed ConfigMap directly through Kubernetes, then waits for Argo CD to restore the Git-declared value. It then deletes the ConfigMap and waits for Argo CD to recreate it with the expected content.

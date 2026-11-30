@@ -58,6 +58,7 @@ required_paths=(
   tools/site/requirements.in
   tools/site/requirements.lock
   zensical.toml
+  services/README.md
   .github/workflows/validate.yml
   .github/workflows/local-kubernetes.yml
   .github/workflows/gitops-control-plane.yml
@@ -78,6 +79,8 @@ required_paths=(
   scripts/ci/test-generated-structure.sh
   scripts/validate-workflow-governance.rb
   scripts/validate-pages-workflow.rb
+  scripts/site/render-english-readme.rb
+  scripts/site/test-render-english-readme.rb
   scripts/helm/validate-golden-path.sh
   scripts/helm/assert-golden-path-render.rb
   scripts/golden-path/lifecycle.sh

@@ -254,6 +254,8 @@ platformctl service generate services/<service>/service.yaml
 
 The write-capable command is stricter than `plan`. The source must be a regular non-symlink file named `service.yaml`, located directly at `services/<service>/service.yaml`, and `<service>` must match `metadata.name`. The source and output paths must resolve inside the repository. Developers cannot select arbitrary output directories or filenames.
 
+Run `platformctl service generate` and `platformctl service verify` from the repository root. Both commands treat the current working directory as the repository root: the `service.yaml` argument must resolve to `services/<service>/service.yaml` beneath it, and the generated files are written beneath it. Running them from another directory fails because the source does not resolve to that layout.
+
 For `services/payments-api/service.yaml`, generation writes exactly:
 
 ```text

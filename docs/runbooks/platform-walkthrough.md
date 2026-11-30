@@ -115,7 +115,7 @@ Preview generated Helm values and Argo CD Application output from an existing fi
 PYTHONPATH=tools/platformctl/src python3 -m platformctl service plan tools/platformctl/tests/fixtures/values/minimal-single/services/minimal-api/service.yaml
 ```
 
-The production write path is:
+The production write path is shown below. Run `platformctl service generate` and `platformctl service verify` from the repository root. Both commands treat the current working directory as the repository root: the `service.yaml` argument must resolve to `services/<service>/service.yaml` beneath it, and the generated files are written beneath it. Running them from another directory fails because the source does not resolve to that layout.
 
 ```bash
 PYTHONPATH=tools/platformctl/src python3 -m platformctl service generate services/<service>/service.yaml

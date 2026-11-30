@@ -86,13 +86,15 @@ Definition of done: the chart can deploy a reference service safely and predicta
 
 Objective: Generate a usable service from schema-driven inputs.
 
-Principal capabilities: template pack registry, validated inputs, deterministic rendering, service source, Helm values, CI files, docs, metadata, environment config, idempotent writes, and safe error handling.
+Principal capabilities: a versioned `PlatformService` intent contract (`idp/v1alpha1`) with JSON Schema and semantic validation; `platformctl service validate` and a read-only `platformctl service plan`; deterministic compilation of intent into golden-path Helm values through platform-owned resource and availability profiles; deterministic generation of a matching Argo CD Application under platform-owned GitOps policy; safe `platformctl service generate` writes of exactly `services/<service>/generated/values.yaml` and `application.yaml`, with read-only `platformctl service verify` drift detection; and the platform-owned `self-service` AppProject that limits generated Applications to the platform repository, the in-cluster destination, and `svc-*` namespaces.
 
 Dependencies: golden-path chart contract and repository validation.
 
-Meaningful validation/evidence: generator tests, golden-file comparisons, failure-path tests, generated service validation, and deployment through the local platform.
+Meaningful validation/evidence: contract, values, GitOps, and generation unit tests with golden-file comparisons and failure-path coverage; generated values linted and rendered through the golden-path chart with Helm and checked by repository render assertions; and the Service GitOps runtime proof, which registers a compiler-generated Application with compiler-backed values in a Kind cluster under the `self-service` AppProject, checks the deployed workload against those values, and confirms that a destination outside the AppProject is rejected.
 
-Definition of done: a generated service can be reviewed, tested, and deployed without manual repair.
+Definition of done: a developer-owned `PlatformService` file can be validated, planned, generated into the canonical values and Application pair, and verified for drift without hand-written Kubernetes, Helm, or Argo CD configuration, and a compiler-generated Application reconciles through the `self-service` AppProject in the local runtime proof.
+
+Not part of the delivered Stage 5: template packs, generated application source code, generated CI files, generated documentation, automatic Argo CD registration of generated Applications, and an end-to-end deployment of a generated service from `services/` are not implemented. They belong to Stage 10 or to optional future expansion.
 
 ## Stage 6: CI and Software Supply-Chain Controls
 

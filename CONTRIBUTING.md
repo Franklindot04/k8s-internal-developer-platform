@@ -20,6 +20,7 @@ Recommended branch naming:
 * `reliability/<short-description>`
 * `docs/<short-description>`
 * `fix/<short-description>`
+* `chore/<short-description>`
 
 Examples:
 
@@ -31,6 +32,7 @@ Examples:
 * `reliability/slo-foundation`
 * `docs/add-runbook`
 * `fix/helm-values-overlay`
+* `chore/remove-placeholder-directories`
 
 ## Pull Requests
 

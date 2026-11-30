@@ -25,6 +25,8 @@ Stage 5 state: a service source of truth lives at `services/<service>/service.ya
 
 Unexpected persistent files under `generated/` are invalid. Generated artifacts are derived from the `PlatformService` source and must not become competing sources of truth.
 
+Current state: contains `services/README.md`, which explains the service layout and generation rules. No service sources are committed yet, and the earlier placeholder directories and `.keep` files have been removed; test-only service intent fixtures live under `tools/platformctl/tests/fixtures/`.
+
 ## `tools/`
 
 Owns developer-facing and repository-support tooling. Future contents may include template pack tests, additional support utilities, and later interfaces over the self-service contract.
@@ -35,7 +37,7 @@ Current state: repository and local Kubernetes lifecycle scripts live in `script
 
 Owns durable project knowledge: architecture, ADRs, recovery records, roadmap, developer documentation, operator documentation, runbooks, threat model, and limitations.
 
-Current state: architecture, ADR, recovery, roadmap, structure, local Kubernetes, GitOps control-plane, golden-path Helm chart, self-service, supply-chain architecture, trusted publication runbook, and platform walkthrough documentation are established. The documentation site is built from `docs/` with Zensical using the root `zensical.toml` configuration, starting from the `docs/index.md` landing page.
+Current state: architecture, ADR, recovery, roadmap, structure, local Kubernetes, GitOps control-plane, golden-path Helm chart, self-service, supply-chain architecture, trusted publication runbook, and platform walkthrough documentation are established. The documentation site is built from `docs/` with Zensical using the root `zensical.toml` configuration, starting from the `docs/index.md` landing page. The English site page `docs/README.en.md` is generated from `README.md` by `scripts/site/render-english-readme.rb` during the site build and is git-ignored, so `README.md` remains the single English source.
 
 ## `.github/`
 
@@ -47,7 +49,7 @@ Current state: baseline repository validation, local Kubernetes lifecycle, GitOp
 
 Owns small repository-maintenance scripts that are directly invoked by `make` or CI. Scripts must fail when checks fail and must not report success for work they did not perform.
 
-Current state: tool verification, repository validation, local Kubernetes lifecycle, GitOps lifecycle, Helm chart validation, golden-path runtime lifecycle, self-service validation/generation support scripts, supply-chain evidence scripts, vulnerability policy scripts, trusted publication scripts, and the Pages workflow validator are established.
+Current state: tool verification, repository validation, local Kubernetes lifecycle, GitOps lifecycle, Helm chart validation, golden-path runtime lifecycle, self-service validation/generation support scripts, supply-chain evidence scripts, vulnerability policy scripts, trusted publication scripts, the Pages workflow validator, and the documentation site scripts in `scripts/site/` that render and test the English README page are established.
 
 ## `tests/`
 

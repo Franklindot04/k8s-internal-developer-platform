@@ -11,6 +11,7 @@ DEPLOY_JOB = 'deploy'
 DEPLOY_PERMISSIONS = { 'pages' => 'write', 'id-token' => 'write' }.freeze
 DEPLOY_CONDITION = "(github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'"
 LOCK_PATH = 'tools/site/requirements.lock'
+RENDER_ENGLISH_README = 'ruby scripts/site/render-english-readme.rb'
 
 def fail_with(message)
   warn "[error] #{message}"
@@ -117,6 +118,11 @@ installs.each do |command|
   fail_with("#{path} dependency install must use --require-hashes: #{command}") unless command.include?('--require-hashes')
   fail_with("#{path} dependency install must use #{LOCK_PATH}: #{command}") unless command.match?(/-r\s+#{Regexp.escape(LOCK_PATH)}(\s|\z)/)
 end
+
+render_index = build_steps.index { |step| step['run'].to_s.lines.map(&:strip).include?(RENDER_ENGLISH_README) }
+build_index = build_steps.index { |step| step['run'].to_s.match?(/\bzensical\s+build\b/) }
+fail_with("#{path} build job must render the English README page with #{RENDER_ENGLISH_README}") if render_index.nil?
+fail_with("#{path} English README page must be rendered before the strict site build") if build_index && render_index > build_index
 
 fail_with("#{path} build job must upload the site with actions/upload-pages-artifact") unless build_steps.any? { |step| step['uses'].to_s.start_with?('actions/upload-pages-artifact@') }
 

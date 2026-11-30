@@ -21,3 +21,4 @@ node_modules/
 # Documentation site build output and local build environment
 /site/
 /.venv-site/
+/docs/README.en.md
