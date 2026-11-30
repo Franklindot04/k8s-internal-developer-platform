@@ -1,0 +1,107 @@
+# Documentation site configuration. The site is built from docs/ into site/ by
+# .github/workflows/pages.yml with `zensical build --strict` and deployed to
+# GitHub Pages from main only.
+
+[project]
+site_name = "Kubernetes Internal Developer Platform"
+site_description = "Local-first Kubernetes Internal Developer Platform reference implementation."
+site_url = "https://franklindot04.github.io/k8s-internal-developer-platform/"
+repo_url = "https://github.com/Franklindot04/k8s-internal-developer-platform"
+repo_name = "Franklindot04/k8s-internal-developer-platform"
+edit_uri = "blob/main/docs/"
+docs_dir = "docs"
+site_dir = "site"
+
+nav = [
+  { "Home" = "index.md" },
+  { "Architecture" = [
+    { "Platform overview" = "architecture/platform-overview.md" },
+    { "Supply-chain architecture" = "supply-chain-architecture.md" },
+    { "Repository structure contract" = "repository/structure-contract.md" },
+  ] },
+  { "Platform guides" = [
+    { "Local Kubernetes" = "local-kubernetes.md" },
+    { "GitOps control plane" = "gitops.md" },
+    { "Golden path" = "golden-path.md" },
+    { "Self-service contract" = "self-service-contract.md" },
+    { "CI required checks" = "ci-required-checks.md" },
+  ] },
+  { "Runbooks" = [
+    { "Platform walkthrough" = "runbooks/platform-walkthrough.md" },
+    { "Trusted publication" = "runbooks/trusted-publication.md" },
+  ] },
+  { "Decisions" = [
+    { "ADR 0001: Use Kind for Local Kubernetes" = "adr/0001-use-kind-for-local-kubernetes.md" },
+    { "ADR 0002: Use Argo CD for GitOps" = "adr/0002-use-argo-cd-for-gitops.md" },
+    { "ADR 0003: Use Helm for Application Packaging" = "adr/0003-use-helm-for-application-packaging.md" },
+    { "ADR 0004: Use Kyverno for Policy-as-Code" = "adr/0004-use-kyverno-for-policy-as-code.md" },
+    { "ADR 0005: Repository and Branch Strategy" = "adr/0005-repository-and-branch-strategy.md" },
+    { "ADR 0006: Historical Branch Recovery Strategy" = "adr/0006-historical-branch-recovery-strategy.md" },
+    { "ADR 0007: Bootstrap GitOps Control Plane Before Git Reconciliation" = "adr/0007-bootstrap-gitops-control-plane.md" },
+    { "ADR 0008: Use an Opinionated Helm Golden Path" = "adr/0008-use-opinionated-helm-golden-path.md" },
+    { "ADR 0009: Use Always-Reporting Required Check Gates" = "adr/0009-use-always-reporting-required-check-gates.md" },
+    { "ADR 0010: Adopt a Versioned PlatformService Intent Contract" = "adr/0010-adopt-platformservice-contract.md" },
+    { "ADR 0011: Compile PlatformService Intent Into Deterministic Golden-Path Values" = "adr/0011-compile-platformservice-into-golden-path-values.md" },
+    { "ADR 0012: Generate PlatformService GitOps Applications" = "adr/0012-generate-platformservice-gitops-applications.md" },
+    { "ADR 0013: Safely Generate and Verify PlatformService Repository Artifacts" = "adr/0013-safely-generate-and-verify-platformservice-artifacts.md" },
+    { "ADR 0014: Define Software Supply-Chain Trust And Artifact Boundaries" = "adr/0014-define-software-supply-chain-trust-and-artifact-boundaries.md" },
+  ] },
+  { "Roadmap" = "roadmap/implementation-roadmap.md" },
+  { "Recovery" = [
+    { "Historical recovery record" = "recovery/historical-recovery.md" },
+    { "Helm design recovery" = "recovery/helm-design-recovery.md" },
+  ] },
+  { "Languages" = [
+    { "Español" = "README.es.md" },
+    { "Deutsch" = "README.de.md" },
+    { "Português" = "README.pt.md" },
+    { "Français" = "README.fr.md" },
+    { "Italiano" = "README.it.md" },
+    { "Русский" = "README.ru.md" },
+    { "Türkçe" = "README.tr.md" },
+    { "中文" = "README.zh.md" },
+  ] },
+]
+
+[project.theme]
+language = "en"
+features = [
+  "content.code.copy",
+  "navigation.footer",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]

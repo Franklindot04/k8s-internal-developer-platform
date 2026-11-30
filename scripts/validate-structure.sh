@@ -21,6 +21,7 @@ required_paths=(
   docs/golden-path.md
   docs/self-service-contract.md
   docs/ci-required-checks.md
+  docs/index.md
   docs/adr/0007-bootstrap-gitops-control-plane.md
   docs/adr/0008-use-opinionated-helm-golden-path.md
   docs/adr/0009-use-always-reporting-required-check-gates.md
@@ -54,11 +55,15 @@ required_paths=(
   tools/platformctl/src/platformctl/validation.py
   tools/platformctl/tests/test_service_generation.py
   tools/platformctl/tests/test_validation.py
+  tools/site/requirements.in
+  tools/site/requirements.lock
+  zensical.toml
   .github/workflows/validate.yml
   .github/workflows/local-kubernetes.yml
   .github/workflows/gitops-control-plane.yml
   .github/workflows/golden-path-helm.yml
   .github/workflows/supply-chain-pr.yml
+  .github/workflows/pages.yml
   scripts/verify-tools.sh
   scripts/validate.sh
   scripts/validate-generated-structure.sh
@@ -72,6 +77,7 @@ required_paths=(
   scripts/ci/test-workflow-scope.sh
   scripts/ci/test-generated-structure.sh
   scripts/validate-workflow-governance.rb
+  scripts/validate-pages-workflow.rb
   scripts/helm/validate-golden-path.sh
   scripts/helm/assert-golden-path-render.rb
   scripts/golden-path/lifecycle.sh

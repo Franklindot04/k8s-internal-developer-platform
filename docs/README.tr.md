@@ -1,6 +1,6 @@
 # Kubernetes Internal Developer Platform
 
-[English](../README.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Русский](README.ru.md) | [Türkçe](README.tr.md) | [中文](README.zh.md)
+[English](https://github.com/Franklindot04/k8s-internal-developer-platform/blob/main/README.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Русский](README.ru.md) | [Türkçe](README.tr.md) | [中文](README.zh.md)
 
 Bu depo, local-first yaklaşımına sahip bir Kubernetes İç Geliştirici Platformu (IDP) portföy projesi olarak yeniden inşa ediliyor. Amaç, yeniden üretilebilir Kubernetes ortamları, GitOps teslimatı, yeniden kullanılabilir bir Helm golden path'i, geliştirici öz hizmeti, yazılım tedarik zinciri kontrolleri, politika uygulaması, gözlemlenebilirlik, CI/CD ve operasyonel dokümantasyon aracılığıyla pratik platform mühendisliğini göstermektir.
 
@@ -108,7 +108,7 @@ Chart, Argo CD aracılığıyla dağıtılır, özel `golden-path` AppProject ve
 
 Katkılar, `main`'e kısa ömürlü dallar ve pull request'ler kullanır. Tarihsel dallar, atıf ve kurtarma kanıtı için korunur; yeni uygulama çalışmaları için doğrudan temel olarak kullanılmamalıdır.
 
-Bkz. [CONTRIBUTING.md](../CONTRIBUTING.md).
+Bkz. [CONTRIBUTING.md](https://github.com/Franklindot04/k8s-internal-developer-platform/blob/main/CONTRIBUTING.md).
 
 ## Tarihsel Kurtarma
 

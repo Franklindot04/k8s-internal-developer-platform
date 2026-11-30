@@ -29,25 +29,25 @@ Unexpected persistent files under `generated/` are invalid. Generated artifacts 
 
 Owns developer-facing and repository-support tooling. Future contents may include template pack tests, additional support utilities, and later interfaces over the self-service contract.
 
-Current state: repository and local Kubernetes lifecycle scripts live in `scripts/`, while repository-local developer self-service tooling lives under `tools/platformctl/`. `platformctl` validates `PlatformService` files, previews deterministic Helm values and Argo CD Applications, safely generates the canonical `values.yaml` and `application.yaml` artifact pair, and verifies generated drift without writing. It does not register Applications automatically or create portal/API behavior.
+Current state: repository and local Kubernetes lifecycle scripts live in `scripts/`, while repository-local developer self-service tooling lives under `tools/platformctl/`, and the pinned, hash-locked documentation site build dependencies live under `tools/site/`. `platformctl` validates `PlatformService` files, previews deterministic Helm values and Argo CD Applications, safely generates the canonical `values.yaml` and `application.yaml` artifact pair, and verifies generated drift without writing. It does not register Applications automatically or create portal/API behavior.
 
 ## `docs/`
 
 Owns durable project knowledge: architecture, ADRs, recovery records, roadmap, developer documentation, operator documentation, runbooks, threat model, and limitations.
 
-Current state: architecture, ADR, recovery, roadmap, structure, local Kubernetes, GitOps control-plane, golden-path Helm chart, self-service, supply-chain architecture, trusted publication runbook, and platform walkthrough documentation are established.
+Current state: architecture, ADR, recovery, roadmap, structure, local Kubernetes, GitOps control-plane, golden-path Helm chart, self-service, supply-chain architecture, trusted publication runbook, and platform walkthrough documentation are established. The documentation site is built from `docs/` with Zensical using the root `zensical.toml` configuration, starting from the `docs/index.md` landing page.
 
 ## `.github/`
 
 Owns repository automation and contribution controls. Future contents may include workflows, pull request templates, issue templates, and repository automation.
 
-Current state: baseline repository validation, local Kubernetes lifecycle, GitOps reconciliation validation, golden-path Helm/GitOps validation, service contract, service GitOps, untrusted supply-chain PR verification, and protected-main trusted publication workflows are established. Signing, provenance, attestations, and registry-attached attestations are optional future expansion.
+Current state: baseline repository validation, local Kubernetes lifecycle, GitOps reconciliation validation, golden-path Helm/GitOps validation, service contract, service GitOps, untrusted supply-chain PR verification, protected-main trusted publication, and documentation site workflows are established. The documentation site workflow builds the site in strict mode on pull requests, pushes to `main`, and manual runs, and deploys it to GitHub Pages through OIDC only from `main`. Signing, provenance, attestations, and registry-attached attestations are optional future expansion.
 
 ## `scripts/`
 
 Owns small repository-maintenance scripts that are directly invoked by `make` or CI. Scripts must fail when checks fail and must not report success for work they did not perform.
 
-Current state: tool verification, repository validation, local Kubernetes lifecycle, GitOps lifecycle, Helm chart validation, golden-path runtime lifecycle, self-service validation/generation support scripts, supply-chain evidence scripts, vulnerability policy scripts, and trusted publication scripts are established.
+Current state: tool verification, repository validation, local Kubernetes lifecycle, GitOps lifecycle, Helm chart validation, golden-path runtime lifecycle, self-service validation/generation support scripts, supply-chain evidence scripts, vulnerability policy scripts, trusted publication scripts, and the Pages workflow validator are established.
 
 ## `tests/`
 

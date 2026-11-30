@@ -1,6 +1,6 @@
 # Kubernetes Internal Developer Platform
 
-[English](../README.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Русский](README.ru.md) | [Türkçe](README.tr.md) | [中文](README.zh.md)
+[English](https://github.com/Franklindot04/k8s-internal-developer-platform/blob/main/README.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Русский](README.ru.md) | [Türkçe](README.tr.md) | [中文](README.zh.md)
 
 Этот репозиторий перестраивается в портфолио-проект локальной внутренней платформы разработки (IDP) на Kubernetes с подходом local-first. Цель — продемонстрировать практическую инженерию платформ через воспроизводимые среды Kubernetes, доставку GitOps, переиспользуемый golden path с Helm, самообслуживание для разработчиков, контроль цепочки поставок ПО, применение политик, наблюдаемость, CI/CD и операционную документацию.
 
@@ -108,7 +108,7 @@ Chart разворачивается через Argo CD, использует в
 
 Вклад использует короткоживущие ветки и pull request в `main`. Исторические ветки сохраняются для атрибуции и доказательств восстановления; их не следует использовать напрямую как основу для новой реализации.
 
-См. [CONTRIBUTING.md](../CONTRIBUTING.md).
+См. [CONTRIBUTING.md](https://github.com/Franklindot04/k8s-internal-developer-platform/blob/main/CONTRIBUTING.md).
 
 ## Историческое восстановление
 
