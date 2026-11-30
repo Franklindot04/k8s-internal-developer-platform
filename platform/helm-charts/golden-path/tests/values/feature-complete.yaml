@@ -40,6 +40,8 @@ networkPolicy:
   enabled: true
   ingress:
     sameNamespace: true
+    fromNamespaces:
+      - ingress-nginx
   egress:
     allowDns: true
 

@@ -1,0 +1,15 @@
+networkPolicy:
+  enabled: true
+  ingress:
+    sameNamespace: true
+  egress:
+    allowDns: true
+
+ingress:
+  enabled: true
+  className: nginx
+  hosts:
+    - host: golden-path.local
+      paths:
+        - path: /
+          pathType: Prefix

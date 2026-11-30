@@ -59,6 +59,21 @@ lint_chart() {
     fail "Invalid values fixture unexpectedly passed Helm schema validation."
   fi
 
+  if helm lint --strict "$CHART_DIR" -f "$CHART_DIR/tests/values/invalid-autoscaling.yaml" >/tmp/golden-path-invalid-autoscaling-lint.log 2>&1; then
+    cat /tmp/golden-path-invalid-autoscaling-lint.log >&2
+    fail "Invalid autoscaling fixture unexpectedly passed Helm validation."
+  fi
+
+  if helm lint --strict "$CHART_DIR" -f "$CHART_DIR/tests/values/invalid-privileged.yaml" >/tmp/golden-path-invalid-privileged-lint.log 2>&1; then
+    cat /tmp/golden-path-invalid-privileged-lint.log >&2
+    fail "Invalid privileged fixture unexpectedly passed Helm schema validation."
+  fi
+
+  if helm lint --strict "$CHART_DIR" -f "$CHART_DIR/tests/values/invalid-ingress-networkpolicy.yaml" >/tmp/golden-path-invalid-ingress-networkpolicy-lint.log 2>&1; then
+    cat /tmp/golden-path-invalid-ingress-networkpolicy-lint.log >&2
+    fail "Invalid ingress and NetworkPolicy fixture unexpectedly passed Helm validation."
+  fi
+
   info "Helm lint and invalid fixture rejection passed."
 }
 

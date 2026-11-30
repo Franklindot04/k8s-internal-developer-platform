@@ -97,6 +97,7 @@ networkPolicy:
   enabled: false
   ingress:
     sameNamespace: true
+    fromNamespaces: []
   egress:
     allowDns: true
 

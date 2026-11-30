@@ -84,7 +84,7 @@ def normalize_service(document: dict[str, Any]) -> PlatformServiceIntent:
         resource_profile=spec["resources"]["profile"],
         availability_profile=spec["availability"]["profile"],
         config={key: spec.get("config", {})[key] for key in sorted(spec.get("config", {}))},
-        secret_env_from=tuple(sorted(secrets.get("envFrom", []))),
+        secret_env_from=tuple(secrets.get("envFrom", [])),
     )
 
 
@@ -268,7 +268,7 @@ def compile_values(intent: PlatformServiceIntent, policy: ProfilePolicy) -> dict
 
     if intent.secret_env_from:
         values["existingSecret"] = {
-            "envFrom": [{"name": name} for name in sorted(intent.secret_env_from)],
+            "envFrom": [{"name": name} for name in intent.secret_env_from],
         }
 
     _assert_expected_stage4_mapping(values)

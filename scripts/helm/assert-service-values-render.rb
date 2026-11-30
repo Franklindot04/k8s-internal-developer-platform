@@ -63,7 +63,7 @@ expectations = {
     replicas: 2,
     pdb: true,
     config: nil,
-    secrets: %w[database-credentials runtime-settings]
+    secrets: %w[runtime-settings database-credentials]
   },
   'large-profile' => {
     name: 'large-api',
