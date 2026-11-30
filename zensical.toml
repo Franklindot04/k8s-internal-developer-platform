@@ -13,43 +13,47 @@ docs_dir = "docs"
 site_dir = "site"
 
 nav = [
-  { "Home" = "index.md" },
-  { "Architecture" = [
-    { "Platform overview" = "architecture/platform-overview.md" },
-    { "Supply-chain architecture" = "supply-chain-architecture.md" },
-    { "Repository structure contract" = "repository/structure-contract.md" },
+  { "Overview" = [
+    { "Blueprint / Home" = "index.md" },
   ] },
-  { "Platform guides" = [
+  { "Architecture" = [
+    { "Platform Overview" = "architecture/platform-overview.md" },
+    { "Supply-Chain Architecture" = "supply-chain-architecture.md" },
+    { "Repository Structure Contract" = "repository/structure-contract.md" },
+  ] },
+  { "Platform Guides" = [
     { "Local Kubernetes" = "local-kubernetes.md" },
-    { "GitOps control plane" = "gitops.md" },
-    { "Golden path" = "golden-path.md" },
-    { "Self-service contract" = "self-service-contract.md" },
-    { "CI required checks" = "ci-required-checks.md" },
+    { "GitOps Control Plane" = "gitops.md" },
+    { "Golden Path" = "golden-path.md" },
+    { "Self-Service Contract" = "self-service-contract.md" },
+    { "CI Required Checks" = "ci-required-checks.md" },
   ] },
   { "Runbooks" = [
-    { "Platform walkthrough" = "runbooks/platform-walkthrough.md" },
-    { "Trusted publication" = "runbooks/trusted-publication.md" },
+    { "Platform Walkthrough" = "runbooks/platform-walkthrough.md" },
+    { "Trusted Publication" = "runbooks/trusted-publication.md" },
   ] },
-  { "Decisions" = [
-    { "ADR 0001: Use Kind for Local Kubernetes" = "adr/0001-use-kind-for-local-kubernetes.md" },
-    { "ADR 0002: Use Argo CD for GitOps" = "adr/0002-use-argo-cd-for-gitops.md" },
-    { "ADR 0003: Use Helm for Application Packaging" = "adr/0003-use-helm-for-application-packaging.md" },
-    { "ADR 0004: Use Kyverno for Policy-as-Code" = "adr/0004-use-kyverno-for-policy-as-code.md" },
-    { "ADR 0005: Repository and Branch Strategy" = "adr/0005-repository-and-branch-strategy.md" },
-    { "ADR 0006: Historical Branch Recovery Strategy" = "adr/0006-historical-branch-recovery-strategy.md" },
-    { "ADR 0007: Bootstrap GitOps Control Plane Before Git Reconciliation" = "adr/0007-bootstrap-gitops-control-plane.md" },
-    { "ADR 0008: Use an Opinionated Helm Golden Path" = "adr/0008-use-opinionated-helm-golden-path.md" },
-    { "ADR 0009: Use Always-Reporting Required Check Gates" = "adr/0009-use-always-reporting-required-check-gates.md" },
-    { "ADR 0010: Adopt a Versioned PlatformService Intent Contract" = "adr/0010-adopt-platformservice-contract.md" },
-    { "ADR 0011: Compile PlatformService Intent Into Deterministic Golden-Path Values" = "adr/0011-compile-platformservice-into-golden-path-values.md" },
-    { "ADR 0012: Generate PlatformService GitOps Applications" = "adr/0012-generate-platformservice-gitops-applications.md" },
-    { "ADR 0013: Safely Generate and Verify PlatformService Repository Artifacts" = "adr/0013-safely-generate-and-verify-platformservice-artifacts.md" },
-    { "ADR 0014: Define Software Supply-Chain Trust And Artifact Boundaries" = "adr/0014-define-software-supply-chain-trust-and-artifact-boundaries.md" },
+  { "Engineering" = [
+    { "Architecture Decisions" = [
+      { "ADR 0001: Use Kind for Local Kubernetes" = "adr/0001-use-kind-for-local-kubernetes.md" },
+      { "ADR 0002: Use Argo CD for GitOps" = "adr/0002-use-argo-cd-for-gitops.md" },
+      { "ADR 0003: Use Helm for Application Packaging" = "adr/0003-use-helm-for-application-packaging.md" },
+      { "ADR 0004: Use Kyverno for Policy-as-Code" = "adr/0004-use-kyverno-for-policy-as-code.md" },
+      { "ADR 0005: Repository and Branch Strategy" = "adr/0005-repository-and-branch-strategy.md" },
+      { "ADR 0006: Historical Branch Recovery Strategy" = "adr/0006-historical-branch-recovery-strategy.md" },
+      { "ADR 0007: Bootstrap GitOps Control Plane Before Git Reconciliation" = "adr/0007-bootstrap-gitops-control-plane.md" },
+      { "ADR 0008: Use an Opinionated Helm Golden Path" = "adr/0008-use-opinionated-helm-golden-path.md" },
+      { "ADR 0009: Use Always-Reporting Required Check Gates" = "adr/0009-use-always-reporting-required-check-gates.md" },
+      { "ADR 0010: Adopt a Versioned PlatformService Intent Contract" = "adr/0010-adopt-platformservice-contract.md" },
+      { "ADR 0011: Compile PlatformService Intent Into Deterministic Golden-Path Values" = "adr/0011-compile-platformservice-into-golden-path-values.md" },
+      { "ADR 0012: Generate PlatformService GitOps Applications" = "adr/0012-generate-platformservice-gitops-applications.md" },
+      { "ADR 0013: Safely Generate and Verify PlatformService Repository Artifacts" = "adr/0013-safely-generate-and-verify-platformservice-artifacts.md" },
+      { "ADR 0014: Define Software Supply-Chain Trust And Artifact Boundaries" = "adr/0014-define-software-supply-chain-trust-and-artifact-boundaries.md" },
+    ] },
+    { "Implementation Roadmap" = "roadmap/implementation-roadmap.md" },
   ] },
-  { "Roadmap" = "roadmap/implementation-roadmap.md" },
   { "Recovery" = [
-    { "Historical recovery record" = "recovery/historical-recovery.md" },
-    { "Helm design recovery" = "recovery/helm-design-recovery.md" },
+    { "Historical Recovery Record" = "recovery/historical-recovery.md" },
+    { "Helm Design Recovery" = "recovery/helm-design-recovery.md" },
   ] },
   { "Languages" = [
     { "English" = "README.en.md" },
@@ -64,34 +68,41 @@ nav = [
   ] },
 ]
 
+# Site styling: tools/site/overrides holds the theme template overrides and
+# docs/stylesheets/site.css holds the colour system and component styles.
+extra_css = ["stylesheets/site.css"]
+
 [project.theme]
 language = "en"
+custom_dir = "tools/site/overrides"
+font.text = "Inter"
+font.code = "JetBrains Mono"
 features = [
   "content.code.copy",
   "navigation.footer",
-  "navigation.path",
-  "navigation.sections",
   "navigation.top",
   "navigation.tracking",
   "search.highlight",
+  "toc.follow",
 ]
 
+# Two colour schemes: the black theme ("slate") is listed first and is the
+# default, the light theme ("default") is the alternative. The header switch
+# toggles between them and the theme remembers the visitor's choice. The
+# colours are defined in docs/stylesheets/site.css.
 [[project.theme.palette]]
-media = "(prefers-color-scheme)"
-toggle.icon = "lucide/sun-moon"
-toggle.name = "Switch to light mode"
-
-[[project.theme.palette]]
-media = "(prefers-color-scheme: light)"
-scheme = "default"
-toggle.icon = "lucide/sun"
-toggle.name = "Switch to dark mode"
-
-[[project.theme.palette]]
-media = "(prefers-color-scheme: dark)"
 scheme = "slate"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to light theme"
+
+[[project.theme.palette]]
+scheme = "default"
+primary = "custom"
+accent = "custom"
 toggle.icon = "lucide/moon"
-toggle.name = "Switch to system preference"
+toggle.name = "Switch to dark theme"
 
 [project.markdown_extensions]
 admonition = {}

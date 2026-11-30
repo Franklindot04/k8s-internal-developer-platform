@@ -1,0 +1,46 @@
+{#-
+  Primary navigation for the documentation site. Based on the theme's
+  partials/nav.html, with the project identity block at the top and the
+  project links at the bottom of the sidebar.
+-#}
+{% import "partials/nav-item.html" as item with context %}
+{% set class = "md-nav md-nav--primary" %}
+{% if "navigation.tabs" in features %}
+  {% set class = class ~ " md-nav--lifted" %}
+{% endif %}
+{% if "toc.integrate" in features %}
+  {% set class = class ~ " md-nav--integrated" %}
+{% endif %}
+<nav class="{{ class }}" aria-label="Documentation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" title="{{ config.site_name | e }}" class="md-nav__button md-logo" aria-label="{{ config.site_name }}" data-md-component="logo">
+      {% include "partials/logo.html" %}
+    </a>
+    {{ config.site_name }}
+  </label>
+  <div class="idp-identity">
+    <a class="idp-identity__name" href="{{ nav.homepage.url | url }}">
+      <span class="idp-logo-box">{% include "partials/logo.html" %}</span>
+      Kubernetes IDP
+    </a>
+    <div class="idp-identity__labels">
+      <span class="idp-chip">v1.1.0</span>
+      <span class="idp-chip idp-chip--status"><span class="idp-dot" aria-hidden="true"></span>Stages 1–6D complete</span>
+    </div>
+  </div>
+  <ul class="md-nav__list" data-md-scrollfix>
+    {% for nav_item in nav.items %}
+      {% set path = "__nav_" ~ loop.index %}
+      {{ item.render(nav_item, path, 1) }}
+    {% endfor %}
+  </ul>
+  <div class="idp-project">
+    <span class="idp-label"><span class="idp-square" aria-hidden="true"></span>PROJECT</span>
+    <div class="idp-project__links">
+      <a href="https://github.com/Franklindot04/k8s-internal-developer-platform">GitHub ↗</a>
+      <a href="https://github.com/Franklindot04/k8s-internal-developer-platform/releases">Releases</a>
+      <a href="https://github.com/Franklindot04/k8s-internal-developer-platform/blob/main/CONTRIBUTING.md">Contributing</a>
+      <a href="https://github.com/Franklindot04/k8s-internal-developer-platform/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
+    </div>
+  </div>
+</nav>
