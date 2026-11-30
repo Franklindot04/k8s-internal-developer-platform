@@ -60,10 +60,9 @@ end
 
 fail_with("#{path} top-level permissions must be exactly contents: read") unless workflow['permissions'] == { 'contents' => 'read' }
 
-concurrency = workflow['concurrency']
-unless concurrency.is_a?(Hash) && concurrency['group'] == 'pages' && concurrency['cancel-in-progress'] == false
-  fail_with("#{path} must use workflow concurrency group pages with cancel-in-progress: false")
-end
+# Workflow-level concurrency would let pull request builds replace a pending
+# deploy from main; only the deploy job is serialized.
+fail_with("#{path} must not define workflow-level concurrency; serialize the deploy job only") if workflow.key?('concurrency')
 
 jobs = workflow['jobs']
 fail_with("#{path} must define jobs") unless jobs.is_a?(Hash) && !jobs.empty?
@@ -82,6 +81,13 @@ fail_with("#{path} deploy job permissions must be exactly pages: write and id-to
 fail_with("#{path} deploy job must run only for push or workflow_dispatch on refs/heads/main") unless normalize_expression(deploy['if']) == DEPLOY_CONDITION
 fail_with("#{path} deploy job must need a build job") if Array(deploy['needs']).empty?
 
+deploy_concurrency = deploy['concurrency']
+deploy_group = deploy_concurrency.is_a?(Hash) ? deploy_concurrency['group'] : deploy_concurrency
+fail_with("#{path} deploy job must define a concurrency group") if deploy_group.to_s.strip.empty?
+unless deploy_concurrency.is_a?(Hash) && deploy_concurrency['cancel-in-progress'] == false
+  fail_with("#{path} deploy job concurrency must set cancel-in-progress: false")
+end
+
 environment = deploy['environment']
 fail_with("#{path} deploy job must use the github-pages environment") unless environment.is_a?(Hash) && environment['name'] == 'github-pages'
 fail_with("#{path} deploy job environment url must come from the deploy step") unless environment['url'].to_s.include?('steps.deployment.outputs.page_url')
@@ -90,6 +96,13 @@ deploy_steps = Array(deploy['steps'])
 fail_with("#{path} deploy job must use actions/deploy-pages") unless deploy_steps.any? { |step| step['uses'].to_s.start_with?('actions/deploy-pages@') }
 
 build_steps = jobs.reject { |id, _job| id == DEPLOY_JOB }.values.flat_map { |job| Array(job['steps']) }
+
+checkout_steps = jobs.values.flat_map { |job| Array(job['steps']) }.select { |step| step['uses'].to_s.start_with?('actions/checkout@') }
+fail_with("#{path} must check out the repository with actions/checkout") if checkout_steps.empty?
+checkout_steps.each do |step|
+  with = step['with'].is_a?(Hash) ? step['with'] : {}
+  fail_with("#{path} checkout step must set persist-credentials: false") unless with['persist-credentials'] == false
+end
 run_commands = build_steps.filter_map { |step| step['run'] }.flat_map { |run| run.lines.map(&:strip) }
 
 builds = run_commands.select { |command| command.match?(/\bzensical\s+build\b/) }
