@@ -17,3 +17,7 @@ node_modules/
 
 # Local supply-chain evidence output
 .tmp/
+
+# Documentation site build output and local build environment
+/site/
+/.venv-site/

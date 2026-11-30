@@ -146,7 +146,7 @@ The protected `main` checks are:
 Relevant documentation:
 
 - [Required CI checks](../ci-required-checks.md)
-- [Contributing](../../CONTRIBUTING.md)
+- [Contributing](https://github.com/Franklindot04/k8s-internal-developer-platform/blob/main/CONTRIBUTING.md)
 
 ## 7. Review Trusted Publication
 

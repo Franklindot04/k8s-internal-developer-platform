@@ -1,6 +1,6 @@
 # Kubernetes Internal Developer Platform
 
-[English](../README.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Русский](README.ru.md) | [Türkçe](README.tr.md) | [中文](README.zh.md)
+[English](https://github.com/Franklindot04/k8s-internal-developer-platform/blob/main/README.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Русский](README.ru.md) | [Türkçe](README.tr.md) | [中文](README.zh.md)
 
 Este repositório está sendo reconstruído como um projeto de portfólio de uma Plataforma Interna de Desenvolvedor (IDP) Kubernetes com abordagem local-first. O objetivo é demonstrar engenharia de plataforma prática por meio de ambientes Kubernetes reproduzíveis, entrega GitOps, um golden path reutilizável com Helm, autoatendimento para desenvolvedores, controles de cadeia de suprimentos de software, aplicação de políticas, observabilidade, CI/CD e documentação operacional.
 
@@ -108,7 +108,7 @@ O chart é implantado via Argo CD, usa um AppProject `golden-path` e um Applicat
 
 Contribuições usam branches de curta duração e pull requests para `main`. Branches históricos permanecem preservados para atribuição e evidência de recuperação; eles não devem ser usados diretamente como base para novos trabalhos de implementação.
 
-Consulte [CONTRIBUTING.md](../CONTRIBUTING.md).
+Consulte [CONTRIBUTING.md](https://github.com/Franklindot04/k8s-internal-developer-platform/blob/main/CONTRIBUTING.md).
 
 ## Recuperação Histórica
 

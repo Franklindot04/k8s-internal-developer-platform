@@ -2,6 +2,8 @@
 
 [English](README.md) | [Español](docs/README.es.md) | [Deutsch](docs/README.de.md) | [Português](docs/README.pt.md) | [Français](docs/README.fr.md) | [Italiano](docs/README.it.md) | [Русский](docs/README.ru.md) | [Türkçe](docs/README.tr.md) | [中文](docs/README.zh.md)
 
+Project site: [franklindot04.github.io/k8s-internal-developer-platform](https://franklindot04.github.io/k8s-internal-developer-platform/)
+
 This repository is being rebuilt into a local-first Kubernetes Internal Developer Platform (IDP) portfolio project. The goal is to demonstrate practical platform engineering through reproducible Kubernetes environments, GitOps delivery, a reusable Helm golden path, developer self-service, software supply-chain controls, policy enforcement, observability, CI/CD, and operational documentation.
 
 ## Current Status

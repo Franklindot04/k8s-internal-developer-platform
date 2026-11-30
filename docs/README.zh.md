@@ -1,6 +1,6 @@
 # Kubernetes Internal Developer Platform
 
-[English](../README.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Русский](README.ru.md) | [Türkçe](README.tr.md) | [中文](README.zh.md)
+[English](https://github.com/Franklindot04/k8s-internal-developer-platform/blob/main/README.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Русский](README.ru.md) | [Türkçe](README.tr.md) | [中文](README.zh.md)
 
 本仓库正在重建为一个以本地优先（local-first）为方法的 Kubernetes 内部开发者平台（IDP）作品集项目。目标是通过可复现的 Kubernetes 环境、GitOps 交付、可复用的 Helm golden path、开发者自助服务、软件供应链控制、策略执行、可观测性、CI/CD 和运维文档来展示实用的平台工程能力。
 
@@ -108,7 +108,7 @@ make golden-path-delete
 
 贡献使用短生命周期分支和指向 `main` 的 pull request。历史分支为归属和恢复证据而保留；不应直接用作新实现工作的基础。
 
-请参阅 [CONTRIBUTING.md](../CONTRIBUTING.md)。
+请参阅 [CONTRIBUTING.md](https://github.com/Franklindot04/k8s-internal-developer-platform/blob/main/CONTRIBUTING.md)。
 
 ## 历史恢复
 

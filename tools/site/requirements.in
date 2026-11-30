@@ -1,0 +1,2 @@
+# Regenerate the lock with: pip-compile --generate-hashes --allow-unsafe --strip-extras --no-emit-index-url --output-file=tools/site/requirements.lock tools/site/requirements.in
+zensical
