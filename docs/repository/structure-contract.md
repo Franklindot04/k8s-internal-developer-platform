@@ -31,13 +31,13 @@ Current state: contains `services/README.md`, which explains the service layout 
 
 Owns developer-facing and repository-support tooling. Future contents may include template pack tests, additional support utilities, and later interfaces over the self-service contract.
 
-Current state: repository and local Kubernetes lifecycle scripts live in `scripts/`, while repository-local developer self-service tooling lives under `tools/platformctl/`, and the pinned, hash-locked documentation site build dependencies live under `tools/site/`. `platformctl` validates `PlatformService` files, previews deterministic Helm values and Argo CD Applications, safely generates the canonical `values.yaml` and `application.yaml` artifact pair, and verifies generated drift without writing. It does not register Applications automatically or create portal/API behavior.
+Current state: repository and local Kubernetes lifecycle scripts live in `scripts/`, while repository-local developer self-service tooling lives under `tools/platformctl/`, and the pinned, hash-locked documentation site build dependencies live under `tools/site/`, together with the site theme template overrides in `tools/site/overrides/` (page layout, sidebar navigation, logo and footer). `platformctl` validates `PlatformService` files, previews deterministic Helm values and Argo CD Applications, safely generates the canonical `values.yaml` and `application.yaml` artifact pair, and verifies generated drift without writing. It does not register Applications automatically or create portal/API behavior.
 
 ## `docs/`
 
 Owns durable project knowledge: architecture, ADRs, recovery records, roadmap, developer documentation, operator documentation, runbooks, threat model, and limitations.
 
-Current state: architecture, ADR, recovery, roadmap, structure, local Kubernetes, GitOps control-plane, golden-path Helm chart, self-service, supply-chain architecture, trusted publication runbook, and platform walkthrough documentation are established. The documentation site is built from `docs/` with Zensical using the root `zensical.toml` configuration, starting from the `docs/index.md` landing page. The English site page `docs/README.en.md` is generated from `README.md` by `scripts/site/render-english-readme.rb` during the site build and is git-ignored, so `README.md` remains the single English source.
+Current state: architecture, ADR, recovery, roadmap, structure, local Kubernetes, GitOps control-plane, golden-path Helm chart, self-service, supply-chain architecture, trusted publication runbook, and platform walkthrough documentation are established. The documentation site is built from `docs/` with Zensical using the root `zensical.toml` configuration, starting from the `docs/index.md` landing page. The site colour system and component styles live in `docs/stylesheets/site.css`. The English site page `docs/README.en.md` is generated from `README.md` by `scripts/site/render-english-readme.rb` during the site build and is git-ignored, so `README.md` remains the single English source.
 
 ## `.github/`
 

@@ -1,0 +1,81 @@
+{#-
+  Project footer for every documentation page. Site links go through the
+  url filter, so they resolve relative to the site root wherever the site is
+  served from.
+-#}
+{% set repository = "https://github.com/Franklindot04/k8s-internal-developer-platform" %}
+{% set columns = [
+  {
+    "title": "DOCUMENTATION",
+    "colour": "blue",
+    "links": [
+      ["Platform overview", "architecture/platform-overview/"],
+      ["Platform guides", "local-kubernetes/"],
+      ["Runbooks", "runbooks/platform-walkthrough/"],
+      ["Self-service contract", "self-service-contract/"]
+    ]
+  },
+  {
+    "title": "ENGINEERING",
+    "colour": "purple",
+    "links": [
+      ["Architecture decisions", "adr/0001-use-kind-for-local-kubernetes/"],
+      ["Implementation roadmap", "roadmap/implementation-roadmap/"],
+      ["Recovery records", "recovery/historical-recovery/"],
+      ["CI required checks", "ci-required-checks/"]
+    ]
+  }
+] %}
+{% set languages = [
+  ["English", "README.en/"],
+  ["Español", "README.es/"],
+  ["Deutsch", "README.de/"],
+  ["Português", "README.pt/"],
+  ["Français", "README.fr/"],
+  ["Italiano", "README.it/"],
+  ["Русский", "README.ru/"],
+  ["Türkçe", "README.tr/"],
+  ["中文", "README.zh/"]
+] %}
+<footer class="idp-footer">
+  <div class="idp-footer__inner">
+    <div class="idp-footer__top">
+      <div class="idp-footer__brand">
+        <a class="idp-footer__name" href="{{ nav.homepage.url | url }}">
+          <span class="idp-logo-box">{% include "partials/logo.html" %}</span>
+          Kubernetes IDP
+        </a>
+        <p class="idp-footer__tagline">A local-first platform engineering reference: reproducible, reviewable and honest about what it implements.</p>
+        <a class="idp-builder" href="https://github.com/Franklindot04">
+          <span class="idp-builder__initials" aria-hidden="true">AF</span>
+          <span class="idp-builder__text">
+            <span class="idp-builder__caption">Designed and built by</span>
+            <span class="idp-builder__name">Ajero Franklin</span>
+          </span>
+        </a>
+      </div>
+      {% for column in columns %}
+        <nav class="idp-footer__column" aria-label="{{ column.title | title }}" data-colour="{{ column.colour }}">
+          <span class="idp-label"><span class="idp-square" aria-hidden="true"></span>{{ column.title }}</span>
+          {% for link in column.links %}
+            <a href="{{ link[1] | url }}">{{ link[0] }}</a>
+          {% endfor %}
+        </nav>
+      {% endfor %}
+    </div>
+    <nav class="idp-footer__languages" aria-label="Project README in">
+      <span class="idp-label">PROJECT README IN</span>
+      {% for language in languages %}
+        <a class="idp-pill" href="{{ language[1] | url }}">{{ language[0] }}</a>
+      {% endfor %}
+    </nav>
+    <div class="idp-footer__bottom">
+      <span class="idp-footer__meta">
+        <a class="idp-chip idp-chip--status" href="{{ repository }}/releases/tag/v1.1.0"><span class="idp-dot" aria-hidden="true"></span>v1.1.0</a>
+        <a href="{{ repository }}/blob/main/LICENSE">Apache License 2.0</a>
+        <span>Static documentation, not a live system</span>
+      </span>
+      <a class="idp-footer__top-link" href="#">Back to top ↑</a>
+    </div>
+  </div>
+</footer>

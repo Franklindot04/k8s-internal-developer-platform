@@ -57,6 +57,12 @@ required_paths=(
   tools/platformctl/tests/test_validation.py
   tools/site/requirements.in
   tools/site/requirements.lock
+  tools/site/overrides/main.html
+  tools/site/overrides/partials/logo.html
+  tools/site/overrides/partials/nav.html
+  tools/site/overrides/partials/nav-item.html
+  tools/site/overrides/partials/site-footer.html
+  docs/stylesheets/site.css
   zensical.toml
   services/README.md
   .github/workflows/validate.yml

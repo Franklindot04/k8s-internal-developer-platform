@@ -1,0 +1,88 @@
+{#-
+  Documentation site layout. Extends the theme's base.html and overrides:
+  - container: adds the page-type data attribute and label, derived from the
+    page URL, a section breadcrumb from the navigation groups, and previous
+    and next links rendered as cards below the content;
+  - footer: replaces the theme footer with the project footer.
+-#}
+{% extends "base.html" %}
+
+{% block container %}
+  {#- Page type from the URL section; the Markdown pages are not changed. -#}
+  {% set url = page.url or "" %}
+  {% set guides = [
+    "local-kubernetes/",
+    "gitops/",
+    "golden-path/",
+    "self-service-contract/",
+    "ci-required-checks/"
+  ] %}
+  {% if page.is_homepage or url == "" %}
+    {% set page_type = "overview" %}
+    {% set page_label = "Overview" %}
+  {% elif url is startingwith("architecture/") or url is startingwith("repository/") or url == "supply-chain-architecture/" %}
+    {% set page_type = "architecture" %}
+    {% set page_label = "Architecture" %}
+  {% elif url in guides %}
+    {% set page_type = "guide" %}
+    {% set page_label = "Platform guide" %}
+  {% elif url is startingwith("runbooks/") %}
+    {% set page_type = "runbook" %}
+    {% set page_label = "Runbook" %}
+  {% elif url is startingwith("adr/") %}
+    {% set page_type = "decision" %}
+    {% set page_label = "Architecture decision" %}
+  {% elif url is startingwith("roadmap/") %}
+    {% set page_type = "roadmap" %}
+    {% set page_label = "Roadmap" %}
+  {% elif url is startingwith("recovery/") %}
+    {% set page_type = "recovery" %}
+    {% set page_label = "Recovery record" %}
+  {% elif url is startingwith("README.") %}
+    {% set page_type = "readme" %}
+    {% set page_label = "Project README" %}
+  {% else %}
+    {% set page_type = "page" %}
+    {% set page_label = "" %}
+  {% endif %}
+  <div class="md-content" data-md-component="content" data-page-type="{{ page_type }}">
+    {#- Section context from the navigation groups the page sits in. -#}
+    {% if page.ancestors %}
+      <nav class="idp-breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          {% for ancestor in page.ancestors | reverse %}
+            <li>{{ ancestor.title }}</li>
+          {% endfor %}
+          <li aria-current="page">{{ page.title }}</li>
+        </ol>
+      </nav>
+    {% endif %}
+    <article class="md-content__inner md-typeset">
+      <a id="__skip" tabindex="-1"></a>
+      {% if page_label %}
+        <p class="idp-page-type"><span class="idp-page-type__label">{{ page_label }}</span></p>
+      {% endif %}
+      {% include "partials/content.html" %}
+      {% if "navigation.footer" in features and (page.previous_page or page.next_page) %}
+        <nav class="idp-pager" aria-label="Previous and next page">
+          {% if page.previous_page %}
+            <a href="{{ page.previous_page.url | url }}" class="idp-pager__link idp-pager__link--prev" rel="prev">
+              <span class="idp-pager__direction">← Previous</span>
+              <span class="idp-pager__title">{{ page.previous_page.title }}</span>
+            </a>
+          {% endif %}
+          {% if page.next_page %}
+            <a href="{{ page.next_page.url | url }}" class="idp-pager__link idp-pager__link--next" rel="next">
+              <span class="idp-pager__direction">Next →</span>
+              <span class="idp-pager__title">{{ page.next_page.title }}</span>
+            </a>
+          {% endif %}
+        </nav>
+      {% endif %}
+    </article>
+  </div>
+{% endblock %}
+
+{% block footer %}
+  {% include "partials/site-footer.html" %}
+{% endblock %}
