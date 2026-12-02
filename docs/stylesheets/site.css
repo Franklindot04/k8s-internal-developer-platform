@@ -69,6 +69,13 @@
   --idp-code-comment: #7a7a7a;
   --idp-code-line: rgba(59, 130, 255, 0.12);
 
+  /* Homepage */
+  --idp-git: #f05032;
+  --idp-graph-node: #0d0d0d;
+  --idp-logo-tile: #f4f4f5;
+  --idp-dots: #171717;
+  --idp-card: #0b0b0b;
+
   /* Overlays and effects */
   --idp-header-bg: rgba(5, 5, 5, 0.9);
   --idp-overlay: rgba(0, 0, 0, 0.7);
@@ -125,6 +132,13 @@
   --idp-code-text: #27272a;
   --idp-code-comment: #52525b;
   --idp-code-line: rgba(29, 78, 216, 0.1);
+
+  /* Homepage */
+  --idp-git: #c2410c;
+  --idp-graph-node: #ffffff;
+  --idp-logo-tile: #f4f4f5;
+  --idp-dots: #e4e4e7;
+  --idp-card: #ffffff;
 
   /* Overlays and effects */
   --idp-header-bg: rgba(255, 255, 255, 0.9);
@@ -1293,4 +1307,92 @@ body {
   .md-overlay {
     transition: none !important;
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* Wide screens: full-width layout                                    */
+/* ------------------------------------------------------------------ */
+
+/*
+ * From the theme's fixed-sidebar breakpoint upwards, the header, main area
+ * and footer span the full window instead of a centred fixed-width grid.
+ * The sidebar sits flush against the left edge and runs the height of the
+ * window below the header with its own scroll. Everything to the right of
+ * the sidebar is one region that runs to the right window edge; content is
+ * centred within it, so spare width is shared evenly on both sides. Below
+ * this breakpoint the drawer is unchanged.
+ */
+@media screen and (min-width: 76.25em) {
+  .md-header__inner.md-grid,
+  .md-main__inner.md-grid {
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  /* The header logo lines up with the identity logo at the top of the
+     sidebar (18px from the left edge). */
+  .md-header__inner {
+    padding-left: calc(18px - 0.6rem);
+  }
+
+  .md-main__inner {
+    margin-top: 0;
+  }
+
+  /* Sidebar column: flush left, full height, own scroll. The theme sizes
+     the scroll area to the visible window height. */
+  .md-sidebar--primary {
+    padding: 0;
+    border-right: 0;
+    background-color: transparent;
+  }
+
+  .md-sidebar--primary .md-sidebar__scrollwrap {
+    margin: 0;
+    background-color: var(--idp-surface);
+    border-right: 1px solid var(--idp-border);
+  }
+
+  .md-sidebar--primary .md-sidebar__inner {
+    min-height: 100%;
+  }
+
+  /* Documentation pages: the article column and the contents list form one
+     group, centred in the region by equal automatic margins. When there is
+     no spare width the margins are zero and nothing moves. */
+  .md-content:not(.idp-home) {
+    flex: 0 1 calc(760px + 2.4rem);
+    margin-left: auto;
+  }
+
+  .md-sidebar--secondary {
+    margin-right: auto;
+  }
+
+  .md-content:not(.idp-home) > .md-content__inner {
+    max-width: 760px;
+  }
+
+  /* Footer: its border and background span the window; its content is
+     centred in the same region as the page content and uses the same width
+     as the documentation content group (the homepage width is set in
+     home.css). */
+  .idp-footer {
+    padding-left: 12.1rem;
+  }
+
+  .idp-footer__inner {
+    max-width: calc(760px + 2.4rem + 12.1rem);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
+  }
+}
+
+/* Room below the last PROJECT link when the sidebar is scrolled to the end,
+   at every width, including the drawer. */
+.md-sidebar--primary .md-sidebar__inner {
+  padding-bottom: 24px;
 }

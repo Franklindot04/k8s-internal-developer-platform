@@ -70,7 +70,7 @@ nav = [
 
 # Site styling: tools/site/overrides holds the theme template overrides and
 # docs/stylesheets/site.css holds the colour system and component styles.
-extra_css = ["stylesheets/site.css"]
+extra_css = ["stylesheets/site.css", "stylesheets/home.css"]
 
 [project.theme]
 language = "en"
