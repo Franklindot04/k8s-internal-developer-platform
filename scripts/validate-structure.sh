@@ -62,7 +62,16 @@ required_paths=(
   tools/site/overrides/partials/nav.html
   tools/site/overrides/partials/nav-item.html
   tools/site/overrides/partials/site-footer.html
+  tools/site/overrides/landing.html
+  tools/site/logo-sources.md
   docs/stylesheets/site.css
+  docs/stylesheets/home.css
+  docs/assets/logos/argo.svg
+  docs/assets/logos/git.svg
+  docs/assets/logos/helm.svg
+  docs/assets/logos/helm-white.svg
+  docs/assets/logos/kind.svg
+  docs/assets/logos/kubernetes.svg
   zensical.toml
   services/README.md
   .github/workflows/validate.yml

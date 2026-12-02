@@ -1,0 +1,421 @@
+{#-
+  Documentation homepage. Extends main.html, so the header, theme switch,
+  sidebar and footer stay the same as every other page. The container block
+  is replaced by the landing sections; the breadcrumb, page type label,
+  previous and next cards and the contents list are not shown here (the
+  contents list is hidden through the page's front matter).
+
+  The architecture graph is inline SVG. Every colour comes from the site
+  palette through CSS classes, so the graph follows the light and dark
+  themes. The signal uses SVG SMIL animation and is hidden when reduced
+  motion is requested.
+
+  The Markdown in docs/index.md is not rendered here; it keeps a short
+  summary of the homepage in the site search index.
+-#}
+{% extends "main.html" %}
+
+{% block container %}
+  {% set repository = "https://github.com/Franklindot04/k8s-internal-developer-platform" %}
+
+  {#- Graph nodes: position, colour, label, link and icon. -#}
+  {% set nodes = [
+    {"id": "developer", "x": 40, "y": 60, "c": "cyan", "lane": "INTENT", "title": ["Developer"], "sub": "Workload intent", "href": "self-service-contract/", "icon": "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 21c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"},
+    {"id": "platformctl", "x": 260, "y": 60, "c": "cyan", "lane": "TOOLING", "title": ["platformctl"], "sub": "Validate & generate", "href": "self-service-contract/", "icon": "M4 5h16v14H4zM7.5 10l3 2.5-3 2.5M12.5 15H16"},
+    {"id": "git", "x": 480, "y": 60, "c": "git", "lane": "SOURCE", "title": ["Git Repository"], "sub": "Platform artifacts", "href": "repository/structure-contract/", "logo": "assets/logos/git.svg", "logo_w": 18, "logo_h": 18},
+    {"id": "argocd", "x": 700, "y": 60, "c": "purple", "lane": "GITOPS", "title": ["Argo CD"], "sub": "GitOps reconciliation", "href": "gitops/", "logo": "assets/logos/argo.svg", "logo_w": 16, "logo_h": 20},
+    {"id": "actions", "x": 480, "y": 240, "c": "green", "lane": "CI", "title": ["GitHub Actions"], "sub": "CI validation", "href": "ci-required-checks/", "tile": "GHA"},
+    {"id": "publication", "x": 260, "y": 240, "c": "pink", "lane": "SUPPLY CHAIN", "title": ["Trusted", "Publication"], "sub": "Verified artifacts", "href": "runbooks/trusted-publication/", "icon": "M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6zM9 12l2 2 4-4"},
+    {"id": "helm", "x": 700, "y": 240, "c": "amber", "lane": "PACKAGE", "title": ["Helm"], "sub": "Golden path", "href": "golden-path/", "logo": "assets/logos/helm.svg", "logo_dark": "assets/logos/helm-white.svg", "logo_w": 18, "logo_h": 18},
+    {"id": "kind", "x": 700, "y": 420, "c": "blue", "lane": "CLUSTER", "title": ["Kind Cluster"], "sub": "Local Kubernetes", "href": "local-kubernetes/", "logo": "assets/logos/kind.svg", "logo_w": 26, "logo_h": 18, "logo_tile": true},
+    {"id": "workloads", "x": 480, "y": 420, "c": "blue", "lane": "RUNTIME", "title": ["Platform", "Workloads"], "sub": "Deployed resources", "href": "architecture/platform-overview/", "logo": "assets/logos/kubernetes.svg", "logo_w": 19, "logo_h": 18, "ring": true}
+  ] %}
+
+  {#- Connectors, in the order of the design. -#}
+  {% set edges = [
+    {"id": "e1", "c": "cyan", "d": "M200 96 C230 96 230 96 260 96", "from": [200, 96], "to": [260, 96]},
+    {"id": "e2", "c": "cyan", "d": "M420 96 C450 96 450 96 480 96", "from": [420, 96], "to": [480, 96]},
+    {"id": "e3", "c": "purple", "d": "M640 96 C670 96 670 96 700 96", "from": [640, 96], "to": [700, 96]},
+    {"id": "e4", "c": "green", "d": "M560 132 C560 186 560 186 560 240", "from": [560, 132], "to": [560, 240]},
+    {"id": "e5", "c": "pink", "d": "M480 276 C450 276 450 276 420 276", "from": [480, 276], "to": [420, 276]},
+    {"id": "e6", "c": "purple", "d": "M780 132 C780 186 780 186 780 240", "from": [780, 132], "to": [780, 240]},
+    {"id": "e7", "c": "amber", "d": "M780 312 C780 366 780 366 780 420", "from": [780, 312], "to": [780, 420]},
+    {"id": "e8", "c": "blue", "d": "M700 456 C670 456 670 456 640 456", "from": [700, 456], "to": [640, 456]},
+    {"id": "e9", "c": "pink", "d": "M260 276 C170 276 120 230 120 132", "from": [260, 276], "to": [120, 132], "dashed": true}
+  ] %}
+
+  {#- Signal: one 12.6 s cycle. Each step travels one connector between
+      the start and end key times; after GitHub Actions it branches to
+      trusted publication and to Argo CD at the same time. -#}
+  {% set steps = [
+    {"edge": "e1", "c": "cyan", "t": [0.0158, 0.0238, 0.1349, 0.1429], "len": 60},
+    {"edge": "e2", "c": "cyan", "t": [0.1507, 0.1587, 0.2698, 0.2778], "len": 60},
+    {"edge": "e4", "c": "green", "t": [0.2857, 0.2937, 0.4048, 0.4128], "len": 108},
+    {"edge": "e5", "c": "pink", "t": [0.4206, 0.4286, 0.5397, 0.5477], "len": 60},
+    {"edge": "e3", "c": "purple", "t": [0.4206, 0.4286, 0.5397, 0.5477], "len": 60},
+    {"edge": "e9", "c": "pink", "t": [0.5555, 0.5635, 0.7222, 0.7302], "len": 230.1797},
+    {"edge": "e6", "c": "purple", "t": [0.5555, 0.5635, 0.6746, 0.6826], "len": 108},
+    {"edge": "e7", "c": "amber", "t": [0.6904, 0.6984, 0.8095, 0.8175], "len": 108},
+    {"edge": "e8", "c": "blue", "t": [0.8253, 0.8333, 0.9444, 0.9524], "len": 60}
+  ] %}
+
+  {#- Node highlights when the signal arrives. -#}
+  {% set halos = [
+    {"x": 40, "y": 60, "c": "cyan", "keys": "0;0.015;0.06;1", "values": "0.85;0.85;0;0"},
+    {"x": 260, "y": 60, "c": "cyan", "keys": "0;0.1349;0.1499;0.2099;1", "values": "0;0;0.85;0;0"},
+    {"x": 480, "y": 60, "c": "git", "keys": "0;0.2698;0.2848;0.3448;1", "values": "0;0;0.85;0;0"},
+    {"x": 480, "y": 240, "c": "green", "keys": "0;0.4048;0.4198;0.4798;1", "values": "0;0;0.85;0;0"},
+    {"x": 260, "y": 240, "c": "pink", "keys": "0;0.5397;0.5547;0.6147;1", "values": "0;0;0.85;0;0"},
+    {"x": 700, "y": 60, "c": "purple", "keys": "0;0.5397;0.5547;0.6147;1", "values": "0;0;0.85;0;0"},
+    {"x": 40, "y": 60, "c": "cyan", "keys": "0;0.7222;0.7372;0.7972;1", "values": "0;0;0.85;0;0"},
+    {"x": 700, "y": 240, "c": "amber", "keys": "0;0.6746;0.6896;0.7496;1", "values": "0;0;0.85;0;0"},
+    {"x": 700, "y": 420, "c": "blue", "keys": "0;0.8095;0.8245;0.8845;1", "values": "0;0;0.85;0;0"},
+    {"x": 480, "y": 420, "c": "blue", "keys": "0;0.9444;0.9594;0.995;1", "values": "0;0;0.85;0;0"}
+  ] %}
+
+  {% set edge_labels = [
+    {"text": "pull request checks", "x": 572, "y": 176, "c": "green"},
+    {"text": "on main", "x": 426, "y": 296, "c": "pink"},
+    {"text": "renders chart", "x": 792, "y": 176, "c": "purple"},
+    {"text": "applies", "x": 792, "y": 356, "c": "amber"},
+    {"text": "digest handoff", "x": 96, "y": 292, "c": "pink"},
+    {"text": "sync", "x": 650, "y": 104, "c": "purple"}
+  ] %}
+
+  {% set key = [
+    ["cyan", "Developer tooling"],
+    ["purple", "GitOps"],
+    ["amber", "Helm"],
+    ["blue", "Kubernetes"],
+    ["green", "Validation"],
+    ["pink", "Supply chain"]
+  ] %}
+
+  {% set principles = [
+    {"tag": "LOCAL-FIRST", "c": "blue", "title": "Runs on a workstation", "body": "A pinned Kind cluster; no mandatory cloud spend."},
+    {"tag": "GITOPS", "c": "purple", "title": "Git is the source of truth", "body": "Argo CD reconciles, corrects drift and recreates."},
+    {"tag": "SELF-SERVICE", "c": "cyan", "title": "One file of intent", "body": "No hand-written Kubernetes, Helm or Argo CD configuration."},
+    {"tag": "GOLDEN PATH", "c": "amber", "title": "Secure defaults", "body": "Restricted contexts, probes, digest-pinned images."},
+    {"tag": "VALIDATION", "c": "green", "title": "Every change checked", "body": "Always-reporting required checks guard main."},
+    {"tag": "SUPPLY CHAIN", "c": "pink", "title": "Trusted publication", "body": "Evidence-backed, approval-gated image digests."}
+  ] %}
+
+  {% set layers = [
+    {"n": "L1", "c": "cyan", "title": "Developer Layer", "a": "PlatformService intent", "b": "Self-service tooling", "href": "self-service-contract/"},
+    {"n": "L2", "c": "purple", "title": "Delivery Layer", "a": "GitOps reconciliation", "b": "Argo CD", "href": "gitops/"},
+    {"n": "L3", "c": "blue", "title": "Platform Layer", "a": "Kubernetes on Kind", "b": "Helm golden path", "href": "golden-path/"},
+    {"n": "L4", "c": "pink", "title": "Supply-Chain Layer", "a": "CI validation", "b": "Trusted publication", "href": "supply-chain-architecture/"}
+  ] %}
+
+  {% set areas = [
+    {"title": "Architecture", "c": "blue", "count": "3 pages", "icon": "M12 3 2 8l10 5 10-5zM2 16l10 5 10-5M2 12l10 5 10-5", "body": "Layers, boundaries, repository contracts and the supply-chain trust model.", "links": [["Platform overview", "architecture/platform-overview/"], ["Supply-chain architecture", "supply-chain-architecture/"], ["Repository structure contract", "repository/structure-contract/"]]},
+    {"title": "Platform guides", "c": "cyan", "count": "5 pages", "icon": "M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM4 5v16", "body": "How each capability works and how to validate it.", "links": [["Local Kubernetes", "local-kubernetes/"], ["GitOps control plane", "gitops/"], ["Golden path", "golden-path/"], ["Self-service contract", "self-service-contract/"], ["CI required checks", "ci-required-checks/"]]},
+    {"title": "Runbooks", "c": "green", "count": "2 pages", "icon": "M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01", "body": "Step-by-step procedures for reviewing and operating the platform.", "links": [["Platform walkthrough", "runbooks/platform-walkthrough/"], ["Trusted publication", "runbooks/trusted-publication/"]]},
+    {"title": "Decisions", "c": "purple", "count": "14 ADRs", "icon": "M12 3v18M5 7h14M5 7l-3 7a4 4 0 0 0 6 0zM19 7l-3 7a4 4 0 0 0 6 0z", "body": "Context, decision and consequences for every major choice.", "links": [["ADR 0001: Use Kind for Local Kubernetes", "adr/0001-use-kind-for-local-kubernetes/"], ["ADR 0009: Always-Reporting Check Gates", "adr/0009-use-always-reporting-required-check-gates/"], ["ADR 0014: Supply-Chain Trust Boundaries", "adr/0014-define-software-supply-chain-trust-and-artifact-boundaries/"]]},
+    {"title": "Roadmap", "c": "amber", "count": "12 stages", "icon": "M5 21V4h11l-2 4 2 4H5", "body": "Completed stages, definitions of done and optional future expansion.", "links": [["Implementation roadmap", "roadmap/implementation-roadmap/"]]},
+    {"title": "Recovery", "c": "pink", "count": "2 records", "icon": "M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3", "body": "How the repository was recovered and what was rebuilt.", "links": [["Historical recovery record", "recovery/historical-recovery/"], ["Helm design recovery", "recovery/helm-design-recovery/"]]}
+  ] %}
+
+  {% set flow = [
+    {"n": "01", "c": "cyan", "title": "Developer intent", "body": "One PlatformService file.", "code": "service.yaml"},
+    {"n": "02", "c": "cyan", "title": "platformctl", "body": "Validate and plan the output.", "code": "service plan"},
+    {"n": "03", "c": "cyan", "title": "Generated artifacts", "body": "Two owned files, written safely.", "code": "values + application"},
+    {"n": "04", "c": "git", "title": "Git", "body": "Reviewed in a pull request.", "code": "pull request"},
+    {"n": "05", "c": "green", "title": "CI validation", "body": "Five required checks report.", "code": "make validate"},
+    {"n": "06", "c": "purple", "title": "Argo CD", "body": "Syncs registered Applications into svc-* namespaces.", "code": "self-service project"},
+    {"n": "07", "c": "amber", "title": "Helm", "body": "Golden-path chart renders it.", "code": "golden-path"},
+    {"n": "08", "c": "blue", "title": "Kubernetes workloads", "body": "Running in the Kind cluster.", "code": "kind-idp-local"}
+  ] %}
+
+  {% set stages = [
+    {"n": "1", "title": "Recovery and Engineering Baseline", "done": true, "area": "Engineering baseline", "c": "blue"},
+    {"n": "2", "title": "Reproducible Local Kubernetes Platform", "done": true, "area": "Infrastructure foundation", "c": "blue"},
+    {"n": "3", "title": "GitOps Control Plane", "done": true, "area": "GitOps", "c": "purple"},
+    {"n": "4", "title": "Production-Quality Golden-Path Helm Chart", "done": true, "area": "Golden path", "c": "amber"},
+    {"n": "5", "title": "Functional Developer Self-Service Generator", "done": true, "area": "Developer self-service", "c": "cyan"},
+    {"n": "6A–6C", "title": "Supply-chain architecture, build fixture and PR verification", "done": true, "area": "CI validation", "c": "green"},
+    {"n": "6D", "title": "Trusted OCI Publication and Immutable Digest", "done": true, "area": "Trusted publication", "c": "pink"},
+    {"n": "6E", "title": "Provenance / Attestation", "done": false, "status": "NOT STARTED"},
+    {"n": "7–12", "title": "Policy, observability, promotion, SRE and release hardening", "done": false, "status": "OPTIONAL"}
+  ] %}
+
+  {% set adrs = [
+    {"n": "0002", "c": "purple", "area": "GITOPS", "title": "Use Argo CD for GitOps", "href": "adr/0002-use-argo-cd-for-gitops/"},
+    {"n": "0006", "c": "pink", "area": "RECOVERY", "title": "Historical Branch Recovery Strategy", "href": "adr/0006-historical-branch-recovery-strategy/"},
+    {"n": "0008", "c": "amber", "area": "GOLDEN PATH", "title": "Use an Opinionated Helm Golden Path", "href": "adr/0008-use-opinionated-helm-golden-path/"},
+    {"n": "0009", "c": "green", "area": "VALIDATION", "title": "Use Always-Reporting Required Check Gates", "href": "adr/0009-use-always-reporting-required-check-gates/"},
+    {"n": "0010", "c": "cyan", "area": "SELF-SERVICE", "title": "Adopt a Versioned PlatformService Intent Contract", "href": "adr/0010-adopt-platformservice-contract/"},
+    {"n": "0014", "c": "pink", "area": "SUPPLY CHAIN", "title": "Define Software Supply-Chain Trust And Artifact Boundaries", "href": "adr/0014-define-software-supply-chain-trust-and-artifact-boundaries/"}
+  ] %}
+
+  {% set ops = [
+    {"kind": "RUNBOOK", "c": "green", "title": "Platform walkthrough", "body": "A compact reviewer path using existing commands only.", "href": "runbooks/platform-walkthrough/"},
+    {"kind": "RUNBOOK", "c": "pink", "title": "Trusted publication", "body": "Candidate staging, approval, promotion and digest handoff.", "href": "runbooks/trusted-publication/"},
+    {"kind": "CI", "c": "green", "title": "CI required checks", "body": "How always-reporting gates decide pass or fail.", "href": "ci-required-checks/"},
+    {"kind": "TROUBLE", "c": "purple", "title": "GitOps troubleshooting", "body": "Context errors, checksum mismatches and stuck syncs.", "href": "gitops/#troubleshooting"},
+    {"kind": "RECOVERY", "c": "amber", "title": "Historical recovery record", "body": "Branch findings and the rules for recovering past work.", "href": "recovery/historical-recovery/"},
+    {"kind": "RECOVERY", "c": "amber", "title": "Helm design recovery", "body": "What was reimplemented and which defects were rejected.", "href": "recovery/helm-design-recovery/"}
+  ] %}
+
+  <div class="md-content idp-home" data-md-component="content" data-page-type="overview">
+    <a id="__skip" tabindex="-1"></a>
+
+    {#- Hero -#}
+    <section class="idp-home__section idp-home__hero idp-dots" aria-labelledby="idp-home-title">
+      <div class="idp-home__inner idp-hero">
+        <div class="idp-hero__text">
+          <span class="idp-eyebrow"><span class="idp-accent" data-c="blue" aria-hidden="true">●</span>PLATFORM ENGINEERING / TECHNICAL BLUEPRINT</span>
+          <h1 id="idp-home-title" class="idp-hero__title">Kubernetes Internal Developer Platform</h1>
+          <p class="idp-hero__lead">A local-first Kubernetes platform demonstrating GitOps, a Helm golden path, developer self-service and trusted image publication, with the core platform reproducible on one workstation.</p>
+          <div class="idp-hero__actions">
+            <a class="idp-button idp-button--primary" href="{{ 'architecture/platform-overview/' | url }}">Explore Architecture →</a>
+            <a class="idp-button" href="{{ 'roadmap/implementation-roadmap/' | url }}">View Implementation</a>
+          </div>
+          <ul class="idp-key" aria-label="Colour key">
+            {% for item in key %}
+              <li data-c="{{ item[0] }}"><span class="idp-key__swatch" aria-hidden="true"></span>{{ item[1] }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="idp-graph-frame" tabindex="0" role="region" aria-label="Platform architecture graph">
+          <svg class="idp-graph" viewBox="16 36 872 470" aria-labelledby="idp-graph-title idp-graph-desc" focusable="false">
+            <title id="idp-graph-title">Platform architecture graph</title>
+            <desc id="idp-graph-desc">A developer writes workload intent, which platformctl validates and generates into platform artifacts in the Git repository. Pull request checks in GitHub Actions validate changes. On main, trusted publication produces verified artifacts and hands the image digest back to the developer's intent. Argo CD syncs from Git, renders the Helm golden-path chart and applies it to the Kind cluster, which runs the platform workloads.</desc>
+            <defs>
+              <filter id="idp-sig-blur" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3.2"/></filter>
+              <filter id="idp-sig-halo" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
+            </defs>
+
+            {#- Connectors -#}
+            {% for edge in edges %}
+              <path id="idp-{{ edge.id }}" class="idp-edge{% if edge.dashed %} idp-edge--dashed{% endif %}" data-c="{{ edge.c }}" d="{{ edge.d }}"/>
+            {% endfor %}
+
+            {#- Signal -#}
+            <g class="signal" pointer-events="none" aria-hidden="true">
+              {% for halo in halos %}
+                <rect class="idp-halo" data-c="{{ halo.c }}" x="{{ halo.x - 2 }}" y="{{ halo.y - 2 }}" width="164" height="76" rx="13" filter="url(#idp-sig-halo)" opacity="0"><animate attributeName="opacity" dur="12.6s" repeatCount="indefinite" calcMode="linear" keyTimes="{{ halo['keys'] }}" values="{{ halo['values'] }}"/></rect>
+              {% endfor %}
+              {% for step in steps %}
+                {% set t = step.t %}
+                {% set travel = "0;" ~ t[1] ~ ";" ~ t[2] ~ ";1" %}
+                {% set fade = "0;" ~ t[0] ~ ";" ~ t[1] ~ ";" ~ t[2] ~ ";" ~ t[3] ~ ";1" %}
+                {% set tail = step.len - 26 %}
+                <path class="idp-trail" data-c="{{ step.c }}" d="{{ (edges | selectattr('id', 'equalto', step.edge) | first).d }}" stroke-dasharray="26 {{ step.len + 66 }}" stroke-dashoffset="26" opacity="0"><animate attributeName="stroke-dashoffset" dur="12.6s" repeatCount="indefinite" calcMode="linear" keyTimes="{{ travel }}" values="26;26;-{{ tail }};-{{ tail }}"/><animate attributeName="opacity" dur="12.6s" repeatCount="indefinite" calcMode="linear" keyTimes="{{ fade }}" values="0;0;0.9;0.9;0;0"/></path>
+                <g opacity="0"><animate attributeName="opacity" dur="12.6s" repeatCount="indefinite" calcMode="linear" keyTimes="{{ fade }}" values="0;0;1;1;0;0"/><circle class="idp-pulse" data-c="{{ step.c }}" r="9" filter="url(#idp-sig-blur)"><animateMotion dur="12.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="{{ travel }}"><mpath href="#idp-{{ step.edge }}"/></animateMotion></circle><circle class="idp-pulse-core" r="2.6"><animateMotion dur="12.6s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="{{ travel }}"><mpath href="#idp-{{ step.edge }}"/></animateMotion></circle></g>
+              {% endfor %}
+            </g>
+
+            {#- Connector ports -#}
+            {% for edge in edges %}
+              <circle class="idp-port" data-c="{{ edge.c }}" cx="{{ edge.from[0] }}" cy="{{ edge.from[1] }}" r="3.5"/>
+              <circle class="idp-port" data-c="{{ edge.c }}" cx="{{ edge.to[0] }}" cy="{{ edge.to[1] }}" r="3.5"/>
+            {% endfor %}
+
+            {#- Nodes -#}
+            {% for node in nodes %}
+              {% set x = node.x %}
+              {% set y = node.y %}
+              <text class="idp-lane" data-c="{{ node.c }}" x="{{ x }}" y="{{ y - 9 }}">{{ node.lane }}</text>
+              <a class="idp-node" data-c="{{ node.c }}" href="{{ node.href | url }}">
+                {% if node.ring %}<rect class="idp-node__ring" x="{{ x - 1 }}" y="{{ y - 1 }}" width="162" height="74" rx="13"/>{% endif %}
+                <rect class="idp-node__box" x="{{ x }}" y="{{ y }}" width="160" height="72" rx="12"/>
+                <path class="idp-node__top" d="M{{ x + 8 }} {{ y + 1 }}H{{ x + 152 }}"/>
+                {% if node.logo_tile %}
+                  <rect class="idp-node__logo-tile" x="{{ x + 12 }}" y="{{ y + 21 }}" width="30" height="30" rx="8"/>
+                {% else %}
+                  <rect class="idp-node__tile" x="{{ x + 12 }}" y="{{ y + 21 }}" width="30" height="30" rx="8"/>
+                {% endif %}
+                {% if node.logo %}
+                  {#- A logo with an official variant for dark backgrounds shows one
+                      image per theme; site CSS hides the other. -#}
+                  <image{% if node.logo_dark %} class="idp-logo--light"{% endif %} href="{{ node.logo | url }}" x="{{ x + 27 - node.logo_w / 2 }}" y="{{ y + 36 - node.logo_h / 2 }}" width="{{ node.logo_w }}" height="{{ node.logo_h }}" preserveAspectRatio="xMidYMid meet"/>
+                  {% if node.logo_dark %}
+                    <image class="idp-logo--dark" href="{{ node.logo_dark | url }}" x="{{ x + 27 - node.logo_w / 2 }}" y="{{ y + 36 - node.logo_h / 2 }}" width="{{ node.logo_w }}" height="{{ node.logo_h }}" preserveAspectRatio="xMidYMid meet"/>
+                  {% endif %}
+                {% elif node.tile %}
+                  <text class="idp-node__tile-text" x="{{ x + 27 }}" y="{{ y + 39.5 }}" text-anchor="middle">{{ node.tile }}</text>
+                {% else %}
+                  <path class="idp-node__icon" transform="translate({{ x + 19 }} {{ y + 28 }}) scale(0.6667)" d="{{ node.icon }}"/>
+                {% endif %}
+                {% if node.title | length > 1 %}
+                  <text class="idp-node__title" x="{{ x + 52 }}" y="{{ y + 24 }}">{{ node.title[0] }}<tspan x="{{ x + 52 }}" dy="14">{{ node.title[1] }}</tspan></text>
+                  <text class="idp-node__sub" x="{{ x + 52 }}" y="{{ y + 56 }}">{{ node.sub }}</text>
+                {% else %}
+                  <text class="idp-node__title" x="{{ x + 52 }}" y="{{ y + 32 }}">{{ node.title[0] }}</text>
+                  <text class="idp-node__sub" x="{{ x + 52 }}" y="{{ y + 48 }}">{{ node.sub }}</text>
+                {% endif %}
+              </a>
+            {% endfor %}
+
+            {#- Connector labels -#}
+            {% for label in edge_labels %}
+              {% set width = (label.text | length) * 6.1 + 14 %}
+              <g class="idp-edge-label" data-c="{{ label.c }}" aria-hidden="true">
+                <rect x="{{ label.x }}" y="{{ label.y }}" width="{{ width }}" height="18" rx="5"/>
+                <text x="{{ label.x + 7 }}" y="{{ label.y + 12.5 }}">{{ label.text }}</text>
+              </g>
+            {% endfor %}
+          </svg>
+        </div>
+        <p class="idp-graph-hint">Scroll the graph sideways to see every step.</p>
+        <p class="idp-graph-credit">Git logo by Jason Long, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Kind logo by the kind project, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Kubernetes, Helm and Argo are registered trademarks of The Linux Foundation. Logos are trademarks of their owners, identify the tools this project uses and do not imply endorsement.</p>
+      </div>
+    </section>
+
+    {#- 01 Overview -#}
+    <section class="idp-home__section" aria-labelledby="idp-overview">
+      <div class="idp-home__inner idp-split">
+        <div class="idp-split__intro">
+          <span class="idp-eyebrow"><span class="idp-accent" data-c="blue">01</span>PLATFORM OVERVIEW</span>
+          <h2 id="idp-overview" class="idp-home__h2">A reference platform you can run, read and verify</h2>
+          <p class="idp-home__lead">A reference implementation of an internal developer platform, from cluster bootstrap to trusted image publication, built so platform engineering is reviewable and repeatable.</p>
+        </div>
+        <ul class="idp-principles">
+          {% for p in principles %}
+            <li class="idp-principle">
+              <span class="idp-tag" data-c="{{ p.c }}">{{ p.tag }}</span>
+              <span class="idp-card-title">{{ p.title }}</span>
+              <span class="idp-muted">{{ p.body }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+
+    {#- 02 Layers -#}
+    <section class="idp-home__section idp-home__section--raised" aria-labelledby="idp-layers">
+      <div class="idp-home__inner idp-stack">
+        <h2 id="idp-layers" class="idp-eyebrow"><span class="idp-accent" data-c="blue">02</span>PLATFORM LAYERS</h2>
+        <div class="idp-layers">
+          {% for l in layers %}
+            <a class="idp-layer" data-c="{{ l.c }}" href="{{ l.href | url }}">
+              <span class="idp-layer__head"><span class="idp-card-title">{{ l.title }}</span><span class="idp-tag" data-c="{{ l.c }}">{{ l.n }}</span></span>
+              <span class="idp-muted">{{ l.a }}<br>{{ l.b }}</span>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    {#- 03 Explore -#}
+    <section class="idp-home__section" aria-labelledby="idp-explore">
+      <div class="idp-home__inner idp-stack">
+        <span class="idp-eyebrow"><span class="idp-accent" data-c="blue">03</span>EXPLORE THE PLATFORM</span>
+        <h2 id="idp-explore" class="idp-home__h2">Every part of the documentation, one click away</h2>
+        <div class="idp-areas">
+          {% for a in areas %}
+            <div class="idp-area" data-c="{{ a.c }}">
+              <div class="idp-area__head">
+                <span class="idp-area__icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" focusable="false"><path d="{{ a.icon }}"/></svg></span>
+                <h3 class="idp-card-title">{{ a.title }}</h3>
+                <span class="idp-area__count">{{ a.count }}</span>
+              </div>
+              <span class="idp-muted">{{ a.body }}</span>
+              <ul class="idp-area__links">
+                {% for link in a.links %}
+                  <li><a href="{{ link[1] | url }}"><span>{{ link[0] }}</span><span class="idp-arrow" aria-hidden="true">→</span></a></li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    {#- 04 Workflow -#}
+    <section class="idp-home__section idp-dots" aria-labelledby="idp-workflow">
+      <div class="idp-home__inner idp-stack">
+        <span class="idp-eyebrow"><span class="idp-accent" data-c="cyan">04</span>PLATFORM WORKFLOW</span>
+        <h2 id="idp-workflow" class="idp-home__h2">The developer journey, from intent to running workload</h2>
+        <ol class="idp-flow">
+          {% for f in flow %}
+            <li class="idp-flow__step" data-c="{{ f.c }}">
+              <span class="idp-tag" data-c="{{ f.c }}">{{ f.n }}{% if not loop.last %} <span aria-hidden="true">→</span>{% endif %}</span>
+              <span class="idp-flow__title">{{ f.title }}</span>
+              <span class="idp-muted idp-muted--small">{{ f.body }}</span>
+              <code class="idp-flow__code">{{ f.code }}</code>
+            </li>
+          {% endfor %}
+        </ol>
+        <p class="idp-note">Registering a generated Application with Argo CD is a reviewed manual step; it is not automatic.</p>
+      </div>
+    </section>
+
+    {#- 05 Implementation journey -#}
+    <section class="idp-home__section" aria-labelledby="idp-journey">
+      <div class="idp-home__inner idp-split">
+        <div class="idp-split__intro">
+          <span class="idp-eyebrow"><span class="idp-accent" data-c="green">05</span>IMPLEMENTATION JOURNEY</span>
+          <h2 id="idp-journey" class="idp-home__h2">Built in stages, each proven before the next</h2>
+          <ul class="idp-legend">
+            <li><span class="idp-stage-dot idp-stage-dot--done" aria-hidden="true"></span>Complete</li>
+            <li><span class="idp-stage-dot" aria-hidden="true"></span>Not started or optional</li>
+          </ul>
+          <a class="idp-text-link" href="{{ 'roadmap/implementation-roadmap/' | url }}">Implementation roadmap →</a>
+        </div>
+        <ol class="idp-stages">
+          {% for s in stages %}
+            <li class="idp-stage{% if s.done %} idp-stage--done{% endif %}">
+              <span class="idp-stage__rail" aria-hidden="true"><span class="idp-stage-dot{% if s.done %} idp-stage-dot--done{% endif %}"></span><span class="idp-stage__line"></span></span>
+              <span class="idp-stage__body">
+                <span class="idp-stage__n">{{ s.n }}</span>
+                <span class="idp-stage__title">{{ s.title }}</span>
+                {% if s.done %}
+                  <span class="idp-status idp-status--done">COMPLETE</span>
+                  <span class="idp-stage__area" data-c="{{ s.c }}">{{ s.area }}</span>
+                {% else %}
+                  <span class="idp-status">{{ s.status }}</span>
+                {% endif %}
+              </span>
+            </li>
+          {% endfor %}
+        </ol>
+      </div>
+    </section>
+
+    {#- 06 Decisions -#}
+    <section class="idp-home__section idp-home__section--raised" aria-labelledby="idp-decisions">
+      <div class="idp-home__inner idp-stack">
+        <div class="idp-decisions__head">
+          <div class="idp-decisions__intro">
+            <span class="idp-eyebrow"><span class="idp-accent" data-c="purple">06</span>ENGINEERING DECISIONS</span>
+            <h2 id="idp-decisions" class="idp-home__h2">Fourteen recorded decisions, each with its consequences</h2>
+            <p class="idp-home__lead idp-home__lead--small">Context, decision and consequences for every major choice.</p>
+          </div>
+          <a class="idp-button" href="{{ 'adr/0001-use-kind-for-local-kubernetes/' | url }}">All 14 decisions →</a>
+        </div>
+        <div class="idp-adrs">
+          {% for d in adrs %}
+            <a class="idp-adr" href="{{ d.href | url }}">
+              <span class="idp-adr__n" data-c="{{ d.c }}">{{ d.n }}</span>
+              <span class="idp-adr__text"><span class="idp-adr__title">{{ d.title }}</span><span class="idp-adr__area">{{ d.area }}</span></span>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    {#- 07 Operations -#}
+    <section class="idp-home__section" aria-labelledby="idp-operations">
+      <div class="idp-home__inner idp-split">
+        <div class="idp-split__intro">
+          <span class="idp-eyebrow"><span class="idp-accent" data-c="green">07</span>OPERATIONAL DOCUMENTATION</span>
+          <h2 id="idp-operations" class="idp-home__h2">Runbooks for operating, verifying and recovering</h2>
+          <p class="idp-home__lead idp-home__lead--small">Exact commands, expected results and troubleshooting, kept apart from architecture and guides.</p>
+        </div>
+        <ul class="idp-ops">
+          {% for o in ops %}
+            <li>
+              <a class="idp-op" href="{{ o.href | url }}">
+                <span class="idp-op__kind" data-c="{{ o.c }}">{{ o.kind }}</span>
+                <span class="idp-op__text"><span class="idp-op__title">{{ o.title }}</span><span class="idp-muted idp-muted--small">{{ o.body }}</span></span>
+                <span class="idp-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+  </div>
+{% endblock %}
