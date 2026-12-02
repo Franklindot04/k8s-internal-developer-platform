@@ -94,7 +94,7 @@
   {% set principles = [
     {"tag": "LOCAL-FIRST", "c": "blue", "title": "Runs on a workstation", "body": "A pinned Kind cluster; no mandatory cloud spend."},
     {"tag": "GITOPS", "c": "purple", "title": "Git is the source of truth", "body": "Argo CD reconciles, corrects drift and recreates."},
-    {"tag": "SELF-SERVICE", "c": "cyan", "title": "One file of intent", "body": "No hand-written Kubernetes, Helm or Argo CD configuration."},
+    {"tag": "SELF-SERVICE", "c": "cyan", "title": "One file of intent", "body": "Kubernetes, Helm and Argo CD configuration is generated, not written."},
     {"tag": "GOLDEN PATH", "c": "amber", "title": "Secure defaults", "body": "Restricted contexts, probes, digest-pinned images."},
     {"tag": "VALIDATION", "c": "green", "title": "Every change checked", "body": "Always-reporting required checks guard main."},
     {"tag": "SUPPLY CHAIN", "c": "pink", "title": "Trusted publication", "body": "Evidence-backed, approval-gated image digests."}
@@ -338,7 +338,7 @@
             </li>
           {% endfor %}
         </ol>
-        <p class="idp-note">Registering a generated Application with Argo CD is a reviewed manual step; it is not automatic.</p>
+        <p class="idp-note">Registering a generated Application with Argo CD is not automatic.</p>
       </div>
     </section>
 
